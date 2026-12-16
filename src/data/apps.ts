@@ -14,6 +14,13 @@ export const grupos: readonly Grupo[] = [
   { id: 'utilitarios', titulo: 'Utilitários' },
 ];
 
+export interface Captura {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface App {
   slug: AppSlug;
   nome: string;
@@ -24,9 +31,12 @@ export interface App {
   descricao: string;
   recursos: string[];
   plataforma: string;
+  pacote: string;
+  versao: string;
   icone: string;
   altImagem: string;
   destaque: DestaqueToken;
+  capturas: Captura[];
   repositorio?: string | null;
 }
 
@@ -50,10 +60,26 @@ export const apps: readonly App[] = [
       'Funciona offline',
     ],
     plataforma: 'Android',
+    pacote: 'br.com.allanbatista.matabarata',
+    versao: '1.0.0',
     icone: '/apps/mata-barata.png',
     altImagem:
       'Ícone do Mata Barata: barata de olhos grandes e raquete de madeira sobre fundo verde em pixel art',
     destaque: 'verde',
+    capturas: [
+      {
+        src: '/apps/mata-barata/captura-1.webp',
+        alt: 'Tela inicial do Mata Barata com os botões Jogar, Mundos, Config e Sair',
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: '/apps/mata-barata/captura-2.webp',
+        alt: 'Cena do Mata Barata no mundo Cozinha, com baratas e a raquete',
+        width: 1280,
+        height: 720,
+      },
+    ],
   },
   {
     slug: 'melodia-do-sorriso',
@@ -74,10 +100,26 @@ export const apps: readonly App[] = [
       'Funciona offline',
     ],
     plataforma: 'Android',
+    pacote: 'br.com.allanbatista.melodiadosorriso',
+    versao: '2.1.0',
     icone: '/apps/melodia-do-sorriso.png',
     altImagem:
       'Ilustração do Melodia do Sorriso: um dente sorridente com escova de dentes e notas musicais em coral e menta',
     destaque: 'coral',
+    capturas: [
+      {
+        src: '/apps/melodia-do-sorriso/captura-1.webp',
+        alt: 'Capa do Melodia do Sorriso com o dente sorridente e notas musicais',
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: '/apps/melodia-do-sorriso/captura-2.webp',
+        alt: 'Card do Melodia do Sorriso sobre escovação, canto, sorriso e modo offline',
+        width: 1280,
+        height: 720,
+      },
+    ],
   },
   {
     slug: 'para-de-me-ligar',
@@ -96,9 +138,25 @@ export const apps: readonly App[] = [
       'Funciona offline e não coleta dados pessoais',
     ],
     plataforma: 'Android',
+    pacote: 'br.com.allanbatista.parademeligar',
+    versao: '1.0.3',
     icone: '/apps/para-de-me-ligar.png',
     altImagem:
       'Ícone do Para de me Ligar!: telefone com traço vermelho de bloqueio sobre fundo roxo',
     destaque: 'roxo',
+    capturas: [
+      {
+        src: '/apps/para-de-me-ligar/captura-1.webp',
+        alt: 'Tela do Para de me Ligar! com o bloqueio de chamadas ativado',
+        width: 720,
+        height: 1600,
+      },
+      {
+        src: '/apps/para-de-me-ligar/captura-2.webp',
+        alt: 'Tela do Para de me Ligar! com o bloqueio de chamadas desativado',
+        width: 720,
+        height: 1600,
+      },
+    ],
   },
 ];

@@ -98,9 +98,12 @@ describe('catalog', () => {
       descricao: 'Registro de exemplo sem classificação etária.',
       recursos: ['Recurso um', 'Recurso dois', 'Recurso três'],
       plataforma: 'Web',
+      pacote: 'br.com.allanbatista.appexemplo',
+      versao: '0.1.0',
       icone: '/apps/app-exemplo.png',
       altImagem: 'Imagem do App Exemplo',
       destaque: 'verde',
+      capturas: [],
     };
     expect(fixture.faixaEtaria).toBeUndefined();
     expect(fixture.segmento).toBe('Utilitário');

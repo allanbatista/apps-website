@@ -85,9 +85,9 @@ test.describe('fontes e recursos self-hosted', () => {
     const html = await (await page.request.get(`${origin}/`)).text();
     expect(html).not.toMatch(/cloudflareinsights|googleapis|gstatic|cdn\.|unpkg|jsdelivr/i);
     const assets = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('link[href], script[src], img[src]')).map((el) =>
-        el.getAttribute('href') ?? el.getAttribute('src') ?? '',
-      ),
+      Array.from(document.querySelectorAll('link[href], script[src], img[src]'))
+        .filter((el) => el.getAttribute('rel') !== 'canonical')
+        .map((el) => el.getAttribute('href') ?? el.getAttribute('src') ?? ''),
     );
     for (const asset of assets) {
       expect(asset.startsWith('http://') || asset.startsWith('https://')).toBe(false);

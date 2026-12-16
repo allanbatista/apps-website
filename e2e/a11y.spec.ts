@@ -75,6 +75,17 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
       );
       expect(unnamedLinks).toEqual([]);
 
+      const duplicateIds = await page.evaluate(() => {
+        const counts = new Map<string, number>();
+        document.querySelectorAll('[id]').forEach((el) => {
+          counts.set(el.id, (counts.get(el.id) ?? 0) + 1);
+        });
+        return Array.from(counts.entries())
+          .filter(([, count]) => count > 1)
+          .map(([id, count]) => ({ id, count }));
+      });
+      expect(duplicateIds).toEqual([]);
+
       const images = page.locator('main img');
       const imageCount = await images.count();
       if (route.path === '/') {
@@ -84,8 +95,14 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
         }
       } else if (route.app && (route.path === `/${route.app.slug}` || route.path.endsWith('/politica-de-privacidade') || route.path.endsWith('/termos-de-uso'))) {
         if (route.path === `/${route.app!.slug}`) {
-          expect(imageCount).toBe(1);
+          expect(imageCount).toBe(1 + route.app!.capturas.length);
           await expect(images.first()).toHaveAttribute('alt', route.app!.altImagem);
+          for (let index = 0; index < route.app!.capturas.length; index += 1) {
+            await expect(images.nth(index + 1)).toHaveAttribute(
+              'alt',
+              route.app!.capturas[index]!.alt,
+            );
+          }
         } else {
           expect(imageCount).toBe(0);
         }
@@ -162,9 +179,9 @@ test.describe('foco por teclado e skip link', () => {
 
   test('foco visível no primeiro cartão da home', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
+    for (let step = 0; step < 8; step += 1) {
+      await page.keyboard.press('Tab');
+    }
     const card = page.locator('main a[data-destaque="verde"]');
     await expect(card).toBeFocused();
     await expect
@@ -189,13 +206,13 @@ test.describe('foco por teclado e skip link', () => {
     for (let step = 0; step < 12; step += 1) {
       await page.keyboard.press('Tab');
       const text = await page.evaluate(() => document.activeElement?.textContent?.trim());
-      if (text === 'Ler a Política de Privacidade') {
+      if (text === 'Participar do teste') {
         reached = true;
         break;
       }
     }
     expect(reached).toBe(true);
-    const focused = page.getByRole('link', { name: 'Ler a Política de Privacidade' });
+    const focused = page.getByRole('link', { name: 'Participar do teste' });
     await expect(focused).toBeFocused();
     await expect
       .poll(() =>
