@@ -5,7 +5,7 @@ export interface Accent {
   accentAltHover?: string;
 }
 
-export const ACCENTS: Record<'verde' | 'coral', Accent> = {
+export const ACCENTS: Record<'verde' | 'coral' | 'roxo', Accent> = {
   verde: {
     accent: '#83C32F',
     accentHover: '#9BD13A',
@@ -15,5 +15,9 @@ export const ACCENTS: Record<'verde' | 'coral', Accent> = {
     accentHover: '#FF7C68',
     accentAlt: '#0E9F90',
     accentAltHover: '#2ED3BC',
+  },
+  roxo: {
+    accent: '#A78BFA',
+    accentHover: '#C4B5FD',
   },
 };

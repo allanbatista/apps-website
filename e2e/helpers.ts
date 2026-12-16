@@ -18,6 +18,9 @@ export const FOOTER_HREFS = [
   '/melodia-do-sorriso',
   '/melodia-do-sorriso/politica-de-privacidade',
   '/melodia-do-sorriso/termos-de-uso',
+  '/para-de-me-ligar',
+  '/para-de-me-ligar/politica-de-privacidade',
+  '/para-de-me-ligar/termos-de-uso',
   `mailto:${SITE_EMAIL}`,
   PERSONAL_URL,
 ];
@@ -71,12 +74,9 @@ export const termsRoutes: RouteEntry[] = apps.map((app) => ({
 
 export const contentRoutes: RouteEntry[] = [
   homeRoute,
-  appRoutes[0],
-  appRoutes[1],
-  privacyRoutes[0],
-  privacyRoutes[1],
-  termsRoutes[0],
-  termsRoutes[1],
+  ...appRoutes,
+  ...privacyRoutes,
+  ...termsRoutes,
 ];
 
 export const notFoundRoute: RouteEntry = {
