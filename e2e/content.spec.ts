@@ -40,24 +40,28 @@ test.describe('home', () => {
     await expect(hero.getByRole('heading', { level: 1, name: 'Apps' })).toBeVisible();
     await expect(hero).toContainText('apps.allanbatista.com.br');
     await expect(hero).toContainText(
-      'Apps feitos por Allan Batista. Escolha um app para conhecer e ler as políticas.',
+      'Jogos e utilitários para Android feitos por Allan Batista. Conheça cada app, participe do teste e leia as políticas.',
     );
-    await expect(hero).not.toContainText(/jogo|infantil|offline/i);
+    await expect(hero.getByRole('link', { name: 'Ver jogos' })).toHaveAttribute('href', '/#jogos');
+    await expect(hero.getByRole('link', { name: 'Ver utilitários' })).toHaveAttribute(
+      'href',
+      '/#utilitarios',
+    );
 
     await expect(page.getByRole('heading', { level: 2, name: 'Jogos' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Utilitários' })).toBeVisible();
     const jogos = page.getByRole('region', { name: 'Jogos' });
     const utilitarios = page.getByRole('region', { name: 'Utilitários' });
     expect(
-      await jogos.locator('li > a').evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
+      await jogos.locator('li a[data-destaque]').evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
     ).toEqual(['/mata-barata', '/melodia-do-sorriso']);
     expect(
       await utilitarios
-        .locator('li > a')
+        .locator('li a[data-destaque]')
         .evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
     ).toEqual(['/para-de-me-ligar']);
 
-    const cards = page.locator('main ul > li > a');
+    const cards = page.locator('main a[data-destaque]');
     await expect(cards).toHaveCount(3);
     expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
       '/mata-barata',
@@ -80,9 +84,12 @@ test.describe('home', () => {
       await expect(card).toContainText('Ver app');
 
       const badges = card.locator('[data-slot="badge"]');
-      const expectedBadges = [app.segmento, app.plataforma, app.faixaEtaria].filter(
-        (value): value is string => Boolean(value),
-      );
+      const expectedBadges = [
+        app.segmento,
+        app.plataforma,
+        app.faixaEtaria,
+        'Em teste',
+      ].filter((value): value is string => Boolean(value));
       expect(await badges.allTextContents()).toEqual(expectedBadges);
 
       const image = card.locator('img');
@@ -95,7 +102,6 @@ test.describe('home', () => {
     const mainText = (await page.getByRole('main').innerText()).toLowerCase();
     expect(mainText).not.toContain('funciona offline');
     expect(mainText).not.toContain('sem cadastro');
-    expect(mainText).not.toContain('para android');
     expect(mainText).not.toContain('sem anúncios');
   });
 });
@@ -135,9 +141,27 @@ test.describe('páginas de app', () => {
     for (const item of app.recursos) {
       await expect(main.getByText(item, { exact: true })).toBeVisible();
     }
-    const image = main.locator('img');
+    const image = main.locator('img').first();
     await expect(image).toHaveAttribute('alt', app.altImagem);
     await expect.poll(() => image.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
+
+    const testCta = main.getByRole('link', { name: 'Participar do teste' });
+    await expect(testCta).toHaveAttribute(
+      'href',
+      `https://play.google.com/apps/testing/${app.pacote}`,
+    );
+    await expect(testCta).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(main.getByText('Em fase de teste na Google Play')).toBeVisible();
+
+    await expect(main.getByRole('heading', { level: 2, name: 'Capturas de tela' })).toBeVisible();
+    const shots = main.locator('#galeria-capturas img');
+    await expect(shots).toHaveCount(app.capturas.length);
+    for (let index = 0; index < app.capturas.length; index += 1) {
+      const shot = shots.nth(index);
+      await expect(shot).toHaveAttribute('src', app.capturas[index]!.src);
+      await expect(shot).toHaveAttribute('alt', app.capturas[index]!.alt);
+      await expect.poll(() => shot.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
+    }
   });
 
   test('Melodia do Sorriso mostra apenas dados verificados e recursos do catálogo', async ({ page }) => {
@@ -173,9 +197,27 @@ test.describe('páginas de app', () => {
     for (const item of app.recursos) {
       await expect(main.getByText(item, { exact: true })).toBeVisible();
     }
-    const image = main.locator('img');
+    const image = main.locator('img').first();
     await expect(image).toHaveAttribute('alt', app.altImagem);
     await expect.poll(() => image.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
+
+    const testCta = main.getByRole('link', { name: 'Participar do teste' });
+    await expect(testCta).toHaveAttribute(
+      'href',
+      `https://play.google.com/apps/testing/${app.pacote}`,
+    );
+    await expect(testCta).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(main.getByText('Em fase de teste na Google Play')).toBeVisible();
+
+    await expect(main.getByRole('heading', { level: 2, name: 'Capturas de tela' })).toBeVisible();
+    const shots = main.locator('#galeria-capturas img');
+    await expect(shots).toHaveCount(app.capturas.length);
+    for (let index = 0; index < app.capturas.length; index += 1) {
+      const shot = shots.nth(index);
+      await expect(shot).toHaveAttribute('src', app.capturas[index]!.src);
+      await expect(shot).toHaveAttribute('alt', app.capturas[index]!.alt);
+      await expect.poll(() => shot.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
+    }
   });
 
   test('Para de me Ligar! mostra apenas dados verificados e recursos do catálogo', async ({ page }) => {
@@ -209,9 +251,27 @@ test.describe('páginas de app', () => {
     for (const item of app.recursos) {
       await expect(main.getByText(item, { exact: true })).toBeVisible();
     }
-    const image = main.locator('img');
+    const image = main.locator('img').first();
     await expect(image).toHaveAttribute('alt', app.altImagem);
     await expect.poll(() => image.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
+
+    const testCta = main.getByRole('link', { name: 'Participar do teste' });
+    await expect(testCta).toHaveAttribute(
+      'href',
+      `https://play.google.com/apps/testing/${app.pacote}`,
+    );
+    await expect(testCta).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(main.getByText('Em fase de teste na Google Play')).toBeVisible();
+
+    await expect(main.getByRole('heading', { level: 2, name: 'Capturas de tela' })).toBeVisible();
+    const shots = main.locator('#galeria-capturas img');
+    await expect(shots).toHaveCount(app.capturas.length);
+    for (let index = 0; index < app.capturas.length; index += 1) {
+      const shot = shots.nth(index);
+      await expect(shot).toHaveAttribute('src', app.capturas[index]!.src);
+      await expect(shot).toHaveAttribute('alt', app.capturas[index]!.alt);
+      await expect.poll(() => shot.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
+    }
   });
 });
 
@@ -367,7 +427,7 @@ test.describe('termos de uso', () => {
 
 test.describe('invariantes entre todas as páginas de conteúdo', () => {
   for (const route of contentRoutes) {
-    test(`${route.path} não expõe links de loja, repositório, download ou vocabulário proibido`, async ({
+    test(`${route.path} usa apenas o link de teste oficial, sem repositório, download ou vocabulário proibido`, async ({
       page,
     }) => {
       await page.goto(route.path, { waitUntil: 'networkidle' });
@@ -376,8 +436,9 @@ test.describe('invariantes entre todas as páginas de conteúdo', () => {
       const content = page.getByRole('main');
       const contentText = await content.innerText();
       expect(contentText).not.toMatch(
-        /play\.google\.com|github\.com\/allanbatista|Play Store|\bBaixar\b|\bDownload\b|\bInstalar\b|grátis/i,
+        /play\.google\.com|github\.com\/allanbatista|\bBaixar\b|\bDownload\b|\bInstalar\b|grátis/i,
       );
+      expect(contentText).not.toMatch(/store\/apps|details\?id=/i);
 
       const interactiveNames = await page
         .locator('a, button')
@@ -386,13 +447,24 @@ test.describe('invariantes entre todas as páginas de conteúdo', () => {
         expect(name).not.toMatch(/baixar|download|instalar/i);
       }
 
-      await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0);
+      const playLinks = await page
+        .locator('a[href*="play.google.com"]')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+      const isAppPage = Boolean(route.app && route.path === `/${route.app.slug}`);
+      if (isAppPage) {
+        expect(playLinks).toEqual([`https://play.google.com/apps/testing/${route.app!.pacote}`]);
+      } else {
+        expect(playLinks).toEqual([]);
+      }
       await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
 
       const externalHrefs = await page
         .locator('a[href^="http"]')
         .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-      expect(externalHrefs).toEqual([PERSONAL_URL]);
+      const expectedExternal = isAppPage
+        ? [`https://play.google.com/apps/testing/${route.app!.pacote}`, PERSONAL_URL]
+        : [PERSONAL_URL];
+      expect(externalHrefs).toEqual(expectedExternal);
 
       const formCount = await page.locator('form').count();
       expect(formCount).toBe(0);

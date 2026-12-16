@@ -107,6 +107,37 @@ describe('project configuration', () => {
     expect(mataBarata.height).toBe(442);
   });
 
+  it('publica SEO estático: robots, sitemap e imagens Open Graph 1200×630', () => {
+    const robots = read('public/robots.txt');
+    expect(robots).toContain('Sitemap: https://apps.allanbatista.com.br/sitemap.xml');
+
+    const sitemap = read('public/sitemap.xml');
+    for (const path of [
+      '/',
+      '/mata-barata',
+      '/mata-barata/politica-de-privacidade',
+      '/mata-barata/termos-de-uso',
+      '/melodia-do-sorriso',
+      '/melodia-do-sorriso/politica-de-privacidade',
+      '/melodia-do-sorriso/termos-de-uso',
+      '/para-de-me-ligar',
+      '/para-de-me-ligar/politica-de-privacidade',
+      '/para-de-me-ligar/termos-de-uso',
+    ]) {
+      expect(sitemap).toContain(`<loc>https://apps.allanbatista.com.br${path}</loc>`);
+    }
+
+    expect(pngSize('public/og/home.png')).toEqual({ width: 1200, height: 630 });
+    for (const slug of ['mata-barata', 'melodia-do-sorriso', 'para-de-me-ligar']) {
+      expect(pngSize(`public/og/${slug}.png`)).toEqual({ width: 1200, height: 630 });
+    }
+
+    const html = read('index.html');
+    expect(html).toContain('<link rel="canonical" href="https://apps.allanbatista.com.br/" />');
+    expect(html).toContain('property="og:image" content="https://apps.allanbatista.com.br/og/home.png"');
+    expect(html).toContain('name="twitter:card" content="summary_large_image"');
+  });
+
   it('never creates local secret files', () => {
     expect(existsSync(path.join(repoRoot, '.env'))).toBe(false);
     expect(existsSync(path.join(repoRoot, '.dev.vars'))).toBe(false);

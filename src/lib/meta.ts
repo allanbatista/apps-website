@@ -1,9 +1,14 @@
 import type { App, AppSlug } from '@/data/apps';
+import { appPath, privacyPath, termsPath } from '@/lib/paths';
 
 export interface RouteMeta {
   title: string;
   description: string;
   robots?: string;
+  path?: string;
+  image: string;
+  imageAlt: string;
+  type: 'website' | 'article';
 }
 
 const appDescriptions: Record<AppSlug, string> = {
@@ -38,23 +43,39 @@ export const META = {
     title: 'Apps — apps.allanbatista.com.br',
     description:
       'Portal de apps de Allan Batista: Mata Barata, Melodia do Sorriso e Para de me Ligar!, com páginas próprias, políticas de privacidade e termos de uso.',
+    path: '/',
+    image: '/og/home.png',
+    imageAlt: 'Apps para Android feitos por Allan Batista: Mata Barata, Melodia do Sorriso e Para de me Ligar!',
+    type: 'website',
   },
   app(app: App): RouteMeta {
     return {
       title: `${app.nome} — Apps`,
       description: appDescriptions[app.slug],
+      path: appPath(app.slug),
+      image: `/og/${app.slug}.png`,
+      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      type: 'website',
     };
   },
   privacidade(app: App): RouteMeta {
     return {
       title: `Política de Privacidade — ${app.nome} · Apps`,
       description: privacyDescriptions[app.slug],
+      path: privacyPath(app.slug),
+      image: `/og/${app.slug}.png`,
+      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      type: 'article',
     };
   },
   termos(app: App): RouteMeta {
     return {
       title: `Termos de Uso — ${app.nome} · Apps`,
       description: termsDescriptions[app.slug],
+      path: termsPath(app.slug),
+      image: `/og/${app.slug}.png`,
+      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      type: 'article',
     };
   },
   naoEncontrada: {
@@ -62,5 +83,8 @@ export const META = {
     description:
       'A página procurada não existe no portal de apps de Allan Batista. Volte ao início para ver os aplicativos disponíveis.',
     robots: 'noindex',
+    image: '/og/home.png',
+    imageAlt: 'Apps para Android feitos por Allan Batista',
+    type: 'website',
   },
 } as const;

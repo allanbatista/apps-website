@@ -50,7 +50,7 @@ describe('AppRoutes', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Utilitários' })).toBeInTheDocument();
 
     const main = screen.getByRole('main');
-    const cards = within(main).getAllByRole('link');
+    const cards = Array.from(main.querySelectorAll('a[data-destaque]'));
     expect(cards).toHaveLength(3);
     expect(cards.map((card) => card.getAttribute('href'))).toEqual([
       '/mata-barata',

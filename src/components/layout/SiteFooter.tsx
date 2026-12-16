@@ -85,7 +85,7 @@ export function SiteFooter() {
           </div>
         </nav>
 
-        <nav aria-labelledby="footer-contato-title">
+        <nav id="contato" aria-labelledby="footer-contato-title">
           <h2
             id="footer-contato-title"
             className="text-xs font-semibold tracking-[0.08em] text-text-low uppercase lg:text-[13px]"

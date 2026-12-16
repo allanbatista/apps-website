@@ -24,14 +24,14 @@ Definidas em `src/App.tsx` (`AppRoutes`, exportado separado de `App` para testes
 
 ## Metadados
 
-`src/lib/meta.ts` é a tabela normativa de títulos e descrições; `src/hooks/useDocumentMeta.ts` aplica `document.title`, `meta[name=description]` e, quando presente, `meta[name=robots]` a cada rota. `index.html` repete os literais da home e `src/test/meta.test.ts` + `src/test/config.test.ts` garantem a paridade. Só o 404 usa `noindex`.
+`src/lib/meta.ts` é a tabela normativa de títulos, descrições, `path`, imagem OG e tipo por rota; `src/hooks/useDocumentMeta.ts` aplica `document.title`, `meta[name=description]`, `robots` (só no 404), `link[rel=canonical]`, Open Graph e Twitter Card a cada rota. `public/robots.txt`, `public/sitemap.xml` e `public/og/*.png` (1200×630) completam o SEO estático. `index.html` repete os literais da home e `src/test/meta.test.ts` + `src/test/config.test.ts` garantem a paridade. Só o 404 usa `noindex`.
 
 ## Estrutura e layout
 
-- `SiteLayout`: skip link → `SiteHeader` (sticky, 64 px mobile / 72 px desktop, marca "Apps" → `/`) → `<main id="conteudo" tabIndex={-1}>` → `SiteFooter`.
+- `SiteLayout`: skip link → `ScrollManager` (rola até o hash ou topo em cada navegação) → `SiteHeader` (sticky, 64 px mobile / 72 px desktop, marca "Apps" → `/` e navegação principal Jogos/Utilitários/Contato) → `<main id="conteudo" tabIndex={-1}>` → `SiteFooter` (contato com `id="contato"`).
 - `SiteFooter`: 11 âncoras — 3 apps, 6 políticas, `mailto:` de contato e `https://allanbatista.com.br` (com `rel="noopener noreferrer"`) — e `aria-current="page"` na rota atual.
-- `HomePage`: hero com H1 "Apps" e lede neutro; seções por grupo de `grupos` ("Jogos" e "Utilitários"), cada uma com `SectionHeading` (`h2`), `<ul>` de `AppCard` e `aria-labelledby` (sem faixa de fatos global).
-- `AppPage`: breadcrumb, `AppTile` com imagem real, badges do registro (`segmento`, `plataforma`, `faixaEtaria` só quando existir), descrição, CTAs para política e termos, `h2` "Recursos" com a lista verbatim de `recursos[]` e link de volta para `/`.
+- `HomePage`: hero com H1 "Apps", proposta de valor, glows por app e CTAs para `#jogos`/`#utilitarios`; seções por grupo de `grupos` com `id` próprio, `SectionHeading` (`h2`), `Reveal` por cartão (só `transform`, respeitando `prefers-reduced-motion`) e `AppCard`; grupo com um único app usa cartão horizontal (`wide`).
+- `AppPage`: breadcrumb, `AppTile` com imagem real, badges do registro (`segmento`, `plataforma`, `faixaEtaria` só quando existir), descrição, linha "Versão X · Em fase de teste na Google Play", CTA primário "Participar do teste" (`https://play.google.com/apps/testing/<pacote>`), CTAs para política e termos, galeria "Capturas de tela" (`ScreenshotGallery`, scroller com snap e setas), `h2` "Recursos" com a lista verbatim de `recursos[]` e link de volta para `/`.
 - `PolicyLayout` + `PolicyDocumentView`: breadcrumb, H1, lockup do app (decorativo via CSS), linha de versão, sumário lateral (`nav aria-label="Nesta página"`, ≥1024 px) ou acordeão "Nesta página" (<1024 px), seções estruturadas e cartão cruzado política ↔ termos.
 - `NotFoundPage`: numeral "404" decorativo (`aria-hidden`), H1 "Página não encontrada", link "Ir para o início" → `/`.
 

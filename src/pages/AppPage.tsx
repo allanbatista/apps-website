@@ -1,5 +1,7 @@
+import { ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import { AppTile } from '@/components/app/AppTile';
+import { ScreenshotGallery } from '@/components/app/ScreenshotGallery';
 import { SectionHeading } from '@/components/app/SectionHeading';
 import {
   Breadcrumb,
@@ -15,6 +17,7 @@ import { Separator } from '@/components/ui/separator';
 import { SITE } from '@/data/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { findApp } from '@/lib/catalog';
+import { playTestUrl } from '@/lib/links';
 import { META } from '@/lib/meta';
 import { normalizeSlug, privacyPath, termsPath } from '@/lib/paths';
 import { NotFoundPage } from './NotFoundPage';
@@ -68,14 +71,26 @@ export function AppPage() {
             <p className="mt-4 max-w-[68ch] text-base leading-[1.6] text-text-mid lg:text-[17px]">
               {app.descricao}
             </p>
+            <p className="mt-4 text-sm text-text-low lg:text-[15px]">
+              Versão {app.versao} · Em fase de teste na Google Play
+            </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild className="w-full sm:w-auto">
+                <a href={playTestUrl(app)} target="_blank" rel="noopener noreferrer">
+                  Participar do teste
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="w-full sm:w-auto">
                 <Link to={privacyPath(app.slug)}>Ler a Política de Privacidade</Link>
               </Button>
               <Button asChild variant="outline" className="w-full sm:w-auto">
                 <Link to={termsPath(app.slug)}>Ler os Termos de Uso</Link>
               </Button>
             </div>
+            <p className="mt-3 text-sm text-text-low">
+              O teste é distribuído pela Google Play para contas da lista de testadores.
+            </p>
             {app.repositorio ? (
               <p className="mt-4">
                 <a
@@ -89,6 +104,14 @@ export function AppPage() {
             ) : null}
           </div>
         </section>
+
+        <Separator className="mt-12 lg:mt-16" />
+
+        <section aria-labelledby="capturas" className="mt-12 lg:mt-16">
+          <ScreenshotGallery app={app} />
+        </section>
+
+        <Separator className="mt-12 lg:mt-16" />
 
         <section aria-labelledby="recursos" className="mt-12 lg:mt-16">
           <SectionHeading id="recursos">Recursos</SectionHeading>

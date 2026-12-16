@@ -144,6 +144,14 @@ test.describe('navegação por teclado', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.keyboard.press('Tab'); // skip link
     await page.keyboard.press('Tab'); // marca no cabeçalho
+    for (const label of ['Jogos', 'Utilitários', 'Contato']) {
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe(label);
+    }
+    for (const label of ['Ver jogos', 'Ver utilitários']) {
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe(label);
+    }
     await page.keyboard.press('Tab'); // primeiro cartão
     expect(await page.evaluate(() => document.activeElement?.getAttribute('href'))).toBe('/mata-barata');
 
