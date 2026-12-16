@@ -44,6 +44,14 @@
   --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--surface-1));
 }
 
+[data-destaque="roxo"] {
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-alt: #a78bfa;
+  --accent-alt-hover: #c4b5fd;
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--surface-1));
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text-hi);

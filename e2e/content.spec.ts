@@ -32,7 +32,7 @@ const termsHeadings = [
 ];
 
 test.describe('home', () => {
-  test('lista os dois apps com dados do catálogo e sem afirmações globais', async ({ page }) => {
+  test('lista os apps agrupados em Jogos e Utilitários com dados do catálogo', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await expectRoute(page, homeRoute);
 
@@ -44,11 +44,25 @@ test.describe('home', () => {
     );
     await expect(hero).not.toContainText(/jogo|infantil|offline/i);
 
+    await expect(page.getByRole('heading', { level: 2, name: 'Jogos' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Utilitários' })).toBeVisible();
+    const jogos = page.getByRole('region', { name: 'Jogos' });
+    const utilitarios = page.getByRole('region', { name: 'Utilitários' });
+    expect(
+      await jogos.locator('li > a').evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
+    ).toEqual(['/mata-barata', '/melodia-do-sorriso']);
+    expect(
+      await utilitarios
+        .locator('li > a')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
+    ).toEqual(['/para-de-me-ligar']);
+
     const cards = page.locator('main ul > li > a');
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(3);
     expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/para-de-me-ligar',
     ]);
 
     for (let index = 0; index < apps.length; index += 1) {
@@ -163,6 +177,42 @@ test.describe('páginas de app', () => {
     await expect(image).toHaveAttribute('alt', app.altImagem);
     await expect.poll(() => image.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
   });
+
+  test('Para de me Ligar! mostra apenas dados verificados e recursos do catálogo', async ({ page }) => {
+    const app = apps[2]!;
+    await page.goto('/para-de-me-ligar', { waitUntil: 'networkidle' });
+    await expectRoute(page, appRoutes[2]);
+
+    const main = page.getByRole('main');
+    const text = await main.innerText();
+    for (const phrase of [
+      'CallScreeningService',
+      'Android 10',
+      'fora da agenda',
+      'não pede permissão para ler contatos',
+      'offline',
+      'Utilitário',
+      'Android',
+      'Para de me Ligar!',
+    ]) {
+      expect(text).toContain(phrase);
+    }
+    expect(main.getByText('Utilitário', { exact: true })).toBeVisible();
+    expect(main.getByText('Android', { exact: true })).toBeVisible();
+    expect(text).not.toContain('Mata Barata');
+    expect(text).not.toContain('Melodia do Sorriso');
+    expect(text).not.toMatch(/anúncio|compra|assinatura/i);
+    expect(text).not.toMatch(/downloads?|avaliaç|depoimento|estrelas|milhões|usuários/i);
+
+    const items = main.locator('section[aria-labelledby="recursos"] li');
+    expect(await items.allTextContents()).toEqual(app.recursos.map((item) => item.trim()));
+    for (const item of app.recursos) {
+      await expect(main.getByText(item, { exact: true })).toBeVisible();
+    }
+    const image = main.locator('img');
+    await expect(image).toHaveAttribute('alt', app.altImagem);
+    await expect.poll(() => image.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
+  });
 });
 
 test.describe('políticas de privacidade', () => {
@@ -238,10 +288,46 @@ test.describe('políticas de privacidade', () => {
       main.getByRole('link', { name: /Termos de Uso do Melodia do Sorriso/ }),
     ).toHaveAttribute('href', '/melodia-do-sorriso/termos-de-uso');
   });
+
+  test('Para de me Ligar! preserva a política publicada', async ({ page }) => {
+    await page.goto('/para-de-me-ligar/politica-de-privacidade', { waitUntil: 'networkidle' });
+    await expectRoute(page, privacyRoutes[2]);
+
+    const main = page.getByRole('main');
+    for (const heading of privacyHeadings) {
+      await expect(main.getByRole('heading', { level: 2, name: heading })).toHaveCount(1);
+    }
+    const text = await main.evaluate((el) => el.textContent ?? '');
+    for (const phrase of [
+      'O aplicativo funciona offline e não coleta, não transmite e não compartilha dados pessoais',
+      'Nenhum dado pessoal é coletado.',
+      'O aplicativo não solicita permissão para ler contatos',
+      'O aplicativo não pede permissões de câmera, microfone, localização ou armazenamento externo.',
+      'Nenhuma gravação, histórico ou registro de ligação é salvo, transmitido ou processado fora do aparelho.',
+      'O aplicativo não se conecta à internet nem envia informações para servidores.',
+      'apagada quando o aplicativo é desinstalado',
+      'O backup automático em nuvem fica desativado',
+      'O aplicativo não exibe anúncios e não usa identificador de publicidade.',
+      'Não há compras dentro do aplicativo nem assinaturas.',
+      'Versão 1.0',
+      'dezembro de 2026',
+      SITE_EMAIL,
+    ]) {
+      expect(text).toContain(phrase);
+    }
+    expect(text).not.toContain('Mata Barata');
+    await expect(main.getByRole('link', { name: SITE_EMAIL })).toHaveAttribute(
+      'href',
+      `mailto:${SITE_EMAIL}`,
+    );
+    await expect(
+      main.getByRole('link', { name: /Termos de Uso do Para de me Ligar!/ }),
+    ).toHaveAttribute('href', '/para-de-me-ligar/termos-de-uso');
+  });
 });
 
 test.describe('termos de uso', () => {
-  for (const [index, route] of termsRoutes.entries()) {
+  for (const route of termsRoutes) {
     test(`${route.app!.nome} traz as 7 seções, é gratuito/offline e aponta a política (AC6)`, async ({
       page,
     }) => {
@@ -261,8 +347,9 @@ test.describe('termos de uso', () => {
       expect(text).toContain(SITE_EMAIL);
       expect(text).not.toContain('Versão');
       expect(text).not.toMatch(/foro|legisla|coleta de dados/i);
-      const otherApp = apps[1 - index]!;
-      expect(text).not.toContain(otherApp.nome);
+      for (const otherApp of apps.filter((app) => app.slug !== route.app!.slug)) {
+        expect(text).not.toContain(otherApp.nome);
+      }
 
       const privacyHref = `/${route.app!.slug}/politica-de-privacidade`;
       const privacyLinks = main.locator(`a[href="${privacyHref}"]`);

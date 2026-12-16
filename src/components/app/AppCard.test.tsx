@@ -8,6 +8,7 @@ import { AppCard } from './AppCard';
 const fixtureSemFaixaEtaria: App = {
   slug: 'app-exemplo' as App['slug'],
   nome: 'App Exemplo',
+  grupo: 'utilitarios',
   resumo: 'Um app de exemplo para o portal.',
   segmento: 'Utilitário',
   descricao: 'Registro de exemplo sem classificação etária.',

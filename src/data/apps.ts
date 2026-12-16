@@ -1,10 +1,23 @@
-export type AppSlug = 'mata-barata' | 'melodia-do-sorriso';
+export type AppSlug = 'mata-barata' | 'melodia-do-sorriso' | 'para-de-me-ligar';
 
-export type DestaqueToken = 'verde' | 'coral';
+export type DestaqueToken = 'verde' | 'coral' | 'roxo';
+
+export type GrupoToken = 'jogos' | 'utilitarios';
+
+export interface Grupo {
+  id: GrupoToken;
+  titulo: string;
+}
+
+export const grupos: readonly Grupo[] = [
+  { id: 'jogos', titulo: 'Jogos' },
+  { id: 'utilitarios', titulo: 'Utilitários' },
+];
 
 export interface App {
   slug: AppSlug;
   nome: string;
+  grupo: GrupoToken;
   resumo: string;
   segmento: string;
   faixaEtaria?: string;
@@ -21,6 +34,7 @@ export const apps: readonly App[] = [
   {
     slug: 'mata-barata',
     nome: 'Mata Barata',
+    grupo: 'jogos',
     resumo:
       'Jogo arcade em pixel art: as baratas surgem das bordas e você as espanta com a raquete.',
     segmento: 'Jogo arcade',
@@ -44,6 +58,7 @@ export const apps: readonly App[] = [
   {
     slug: 'melodia-do-sorriso',
     nome: 'Melodia do Sorriso',
+    grupo: 'jogos',
     resumo:
       'Jogo de escovação: limpe os dentes de dez bichinhos e reúna as vozes deles em um coral.',
     segmento: 'Jogo infantil',
@@ -63,5 +78,27 @@ export const apps: readonly App[] = [
     altImagem:
       'Ilustração do Melodia do Sorriso: um dente sorridente com escova de dentes e notas musicais em coral e menta',
     destaque: 'coral',
+  },
+  {
+    slug: 'para-de-me-ligar',
+    nome: 'Para de me Ligar!',
+    grupo: 'utilitarios',
+    resumo:
+      'Bloqueia chamadas de números que não estão salvos na agenda, sem ler seus contatos.',
+    segmento: 'Utilitário',
+    descricao:
+      'Para de me Ligar! é um utilitário Android para bloquear chamadas de números que não estão salvos na agenda: o próprio sistema encaminha ao aplicativo apenas chamadas de números desconhecidos. O aplicativo usa o CallScreeningService do Android 10 ou superior, não pede permissão para ler contatos, funciona offline e não coleta dados pessoais. Chamadas com identificador oculto, restrito ou indisponível não são encaminhadas ao serviço pelo Android.',
+    recursos: [
+      'Bloqueia chamadas de números fora da agenda',
+      'Usa o CallScreeningService do Android 10 ou superior',
+      'Não pede permissão para ler contatos',
+      'Ativação e desativação do bloqueio em um toque',
+      'Funciona offline e não coleta dados pessoais',
+    ],
+    plataforma: 'Android',
+    icone: '/apps/para-de-me-ligar.png',
+    altImagem:
+      'Ícone do Para de me Ligar!: telefone com traço vermelho de bloqueio sobre fundo roxo',
+    destaque: 'roxo',
   },
 ];

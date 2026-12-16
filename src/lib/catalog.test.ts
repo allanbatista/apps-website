@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ACCENTS } from './accents';
 import type { App } from '@/data/apps';
-import { apps } from '@/data/apps';
+import { apps, grupos } from '@/data/apps';
 import { appSlugs, findApp } from './catalog';
 
 const blockedVocabulary = [
@@ -34,11 +34,27 @@ function catalogText(app: App): string {
 }
 
 describe('catalog', () => {
-  it('lists exactly the two verified apps in fixed order', () => {
-    expect(apps).toHaveLength(2);
-    expect(apps.map((app) => app.slug)).toEqual(['mata-barata', 'melodia-do-sorriso']);
-    expect(apps.map((app) => app.nome)).toEqual(['Mata Barata', 'Melodia do Sorriso']);
-    expect(appSlugs).toEqual(['mata-barata', 'melodia-do-sorriso']);
+  it('lists exactly the three verified apps in fixed order', () => {
+    expect(apps).toHaveLength(3);
+    expect(apps.map((app) => app.slug)).toEqual([
+      'mata-barata',
+      'melodia-do-sorriso',
+      'para-de-me-ligar',
+    ]);
+    expect(apps.map((app) => app.nome)).toEqual([
+      'Mata Barata',
+      'Melodia do Sorriso',
+      'Para de me Ligar!',
+    ]);
+    expect(appSlugs).toEqual(['mata-barata', 'melodia-do-sorriso', 'para-de-me-ligar']);
+  });
+
+  it('groups the apps into Jogos and Utilitários', () => {
+    expect(grupos).toEqual([
+      { id: 'jogos', titulo: 'Jogos' },
+      { id: 'utilitarios', titulo: 'Utilitários' },
+    ]);
+    expect(apps.map((app) => app.grupo)).toEqual(['jogos', 'jogos', 'utilitarios']);
   });
 
   it('uses unique kebab-case slugs and resolves them with findApp', () => {
@@ -76,6 +92,7 @@ describe('catalog', () => {
     const fixture: App = {
       slug: 'app-exemplo' as App['slug'],
       nome: 'App Exemplo',
+      grupo: 'utilitarios',
       resumo: 'Um app de exemplo para o portal.',
       segmento: 'Utilitário',
       descricao: 'Registro de exemplo sem classificação etária.',
@@ -101,18 +118,21 @@ describe('catalog', () => {
   it('maps distinct destaque tokens present in ACCENTS', () => {
     expect(apps[0].destaque).toBe('verde');
     expect(apps[1].destaque).toBe('coral');
-    expect(new Set(apps.map((app) => app.destaque)).size).toBe(2);
+    expect(apps[2].destaque).toBe('roxo');
+    expect(new Set(apps.map((app) => app.destaque)).size).toBe(3);
     for (const app of apps) {
       expect(ACCENTS[app.destaque]).toBeDefined();
     }
     expect(ACCENTS.verde.accent).toBe('#83C32F');
     expect(ACCENTS.coral.accent).toBe('#E85D4A');
     expect(ACCENTS.coral.accentAlt).toBe('#0E9F90');
+    expect(ACCENTS.roxo.accent).toBe('#A78BFA');
   });
 
   it('uses the descriptive alt text from ux.md and keeps repositories hidden', () => {
     expect(apps[0].altImagem.startsWith('Ícone do Mata Barata')).toBe(true);
     expect(apps[1].altImagem.startsWith('Ilustração do Melodia do Sorriso')).toBe(true);
+    expect(apps[2].altImagem.startsWith('Ícone do Para de me Ligar!')).toBe(true);
     for (const app of apps) {
       expect(app.repositorio ?? null).toBeNull();
     }
@@ -134,5 +154,8 @@ describe('catalog', () => {
     expect(apps[1].segmento).toBe('Jogo infantil');
     expect(apps[1].faixaEtaria).toBe('2 a 5 anos');
     expect(apps[1].plataforma).toBe('Android');
+    expect(apps[2].segmento).toBe('Utilitário');
+    expect(apps[2].faixaEtaria).toBeUndefined();
+    expect(apps[2].plataforma).toBe('Android');
   });
 });

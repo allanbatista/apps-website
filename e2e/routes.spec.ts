@@ -179,11 +179,11 @@ test.describe('navegação por teclado', () => {
 });
 
 test.describe('rodapé', () => {
-  test('tem exatamente as 8 âncoras com rótulos e atributos esperados', async ({ page }) => {
+  test('tem exatamente as 11 âncoras com rótulos e atributos esperados', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const footer = page.getByRole('contentinfo');
     const anchors = footer.getByRole('link');
-    await expect(anchors).toHaveCount(8);
+    await expect(anchors).toHaveCount(11);
     const hrefs = await anchors.evaluateAll((els) => els.map((el) => el.getAttribute('href')));
     expect(hrefs).toEqual(FOOTER_HREFS);
 
@@ -216,7 +216,17 @@ test.describe('rodapé', () => {
     await expect(personalLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     const appsNav = footer.getByRole('navigation', { name: 'Apps e políticas' });
-    await expect(appsNav.getByRole('link')).toHaveCount(6);
+    await expect(appsNav.getByRole('link')).toHaveCount(9);
+    await expect(footer.getByRole('link', { name: 'Para de me Ligar!', exact: true })).toHaveAttribute(
+      'href',
+      '/para-de-me-ligar',
+    );
+    await expect(
+      footer.getByRole('link', { name: 'Política de Privacidade do Para de me Ligar!' }),
+    ).toHaveAttribute('href', '/para-de-me-ligar/politica-de-privacidade');
+    await expect(
+      footer.getByRole('link', { name: 'Termos de Uso do Para de me Ligar!' }),
+    ).toHaveAttribute('href', '/para-de-me-ligar/termos-de-uso');
     const contactNav = footer.getByRole('navigation', { name: 'Contato' });
     await expect(contactNav.getByRole('link')).toHaveCount(2);
     await expect(footer).toContainText('apps.allanbatista.com.br');

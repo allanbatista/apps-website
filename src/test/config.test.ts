@@ -101,6 +101,7 @@ describe('project configuration', () => {
 
   it('keeps real image assets with verified dimensions', () => {
     expect(pngSize('public/apps/melodia-do-sorriso.png')).toEqual({ width: 1024, height: 1024 });
+    expect(pngSize('public/apps/para-de-me-ligar.png')).toEqual({ width: 512, height: 512 });
     const mataBarata = pngSize('public/apps/mata-barata.png');
     expect(mataBarata.width).toBe(447);
     expect(mataBarata.height).toBe(442);

@@ -12,6 +12,9 @@ const footerHrefs = [
   '/melodia-do-sorriso',
   '/melodia-do-sorriso/politica-de-privacidade',
   '/melodia-do-sorriso/termos-de-uso',
+  '/para-de-me-ligar',
+  '/para-de-me-ligar/politica-de-privacidade',
+  '/para-de-me-ligar/termos-de-uso',
   'mailto:allan.souza.batista.1991@gmail.com',
   'https://allanbatista.com.br',
 ];
@@ -34,7 +37,7 @@ afterEach(() => {
 });
 
 describe('AppRoutes', () => {
-  it('renders the home with two cards, header brand and the 8 footer anchors', () => {
+  it('renders the home with grouped cards, header brand and the 11 footer anchors', () => {
     renderAt('/');
 
     expect(document.title).toBe('Apps — apps.allanbatista.com.br');
@@ -43,14 +46,25 @@ describe('AppRoutes', () => {
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: 'Apps' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Todos os apps' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Jogos' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Utilitários' })).toBeInTheDocument();
 
     const main = screen.getByRole('main');
     const cards = within(main).getAllByRole('link');
-    expect(cards).toHaveLength(2);
+    expect(cards).toHaveLength(3);
     expect(cards.map((card) => card.getAttribute('href'))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/para-de-me-ligar',
+    ]);
+    const jogos = within(main).getByRole('region', { name: 'Jogos' });
+    expect(within(jogos).getAllByRole('link').map((card) => card.getAttribute('href'))).toEqual([
+      '/mata-barata',
+      '/melodia-do-sorriso',
+    ]);
+    const utilitarios = within(main).getByRole('region', { name: 'Utilitários' });
+    expect(within(utilitarios).getAllByRole('link').map((card) => card.getAttribute('href'))).toEqual([
+      '/para-de-me-ligar',
     ]);
 
     const header = screen.getByRole('banner');
@@ -58,7 +72,7 @@ describe('AppRoutes', () => {
 
     const footer = screen.getByRole('contentinfo');
     const anchors = within(footer).getAllByRole('link');
-    expect(anchors).toHaveLength(8);
+    expect(anchors).toHaveLength(11);
     expect(anchors.map((anchor) => anchor.getAttribute('href'))).toEqual(footerHrefs);
     expect(
       within(footer).getByRole('link', { name: 'Política de Privacidade do Mata Barata' }),

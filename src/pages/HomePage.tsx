@@ -1,12 +1,19 @@
 import { AppCard } from '@/components/app/AppCard';
 import { SectionHeading } from '@/components/app/SectionHeading';
-import { apps } from '@/data/apps';
+import { apps, grupos } from '@/data/apps';
 import { SITE } from '@/data/site';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { META } from '@/lib/meta';
 
 export function HomePage() {
   useDocumentMeta(META.home);
+
+  const gruposComApps = grupos
+    .map((grupo) => ({
+      ...grupo,
+      apps: apps.filter((app) => app.grupo === grupo.id),
+    }))
+    .filter((grupo) => grupo.apps.length > 0);
 
   return (
     <>
@@ -29,16 +36,22 @@ export function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="todos-os-apps" className="container-page py-12 lg:py-16">
-        <SectionHeading id="todos-os-apps">Todos os apps</SectionHeading>
-        <ul className="mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:gap-8">
-          {apps.map((app) => (
-            <li key={app.slug}>
-              <AppCard app={app} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      {gruposComApps.map((grupo) => (
+        <section
+          key={grupo.id}
+          aria-labelledby={`grupo-${grupo.id}`}
+          className="container-page py-12 lg:py-16"
+        >
+          <SectionHeading id={`grupo-${grupo.id}`}>{grupo.titulo}</SectionHeading>
+          <ul className="mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:gap-8">
+            {grupo.apps.map((app) => (
+              <li key={app.slug}>
+                <AppCard app={app} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }

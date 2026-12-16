@@ -29,8 +29,8 @@ Definidas em `src/App.tsx` (`AppRoutes`, exportado separado de `App` para testes
 ## Estrutura e layout
 
 - `SiteLayout`: skip link → `SiteHeader` (sticky, 64 px mobile / 72 px desktop, marca "Apps" → `/`) → `<main id="conteudo" tabIndex={-1}>` → `SiteFooter`.
-- `SiteFooter`: 8 âncoras — 2 apps, 4 políticas, `mailto:` de contato e `https://allanbatista.com.br` (com `rel="noopener noreferrer"`) — e `aria-current="page"` na rota atual.
-- `HomePage`: hero com H1 "Apps" e lede neutro; seção "Todos os apps" com `<ul>` de `AppCard` (sem faixa de fatos global).
+- `SiteFooter`: 11 âncoras — 3 apps, 6 políticas, `mailto:` de contato e `https://allanbatista.com.br` (com `rel="noopener noreferrer"`) — e `aria-current="page"` na rota atual.
+- `HomePage`: hero com H1 "Apps" e lede neutro; seções por grupo de `grupos` ("Jogos" e "Utilitários"), cada uma com `SectionHeading` (`h2`), `<ul>` de `AppCard` e `aria-labelledby` (sem faixa de fatos global).
 - `AppPage`: breadcrumb, `AppTile` com imagem real, badges do registro (`segmento`, `plataforma`, `faixaEtaria` só quando existir), descrição, CTAs para política e termos, `h2` "Recursos" com a lista verbatim de `recursos[]` e link de volta para `/`.
 - `PolicyLayout` + `PolicyDocumentView`: breadcrumb, H1, lockup do app (decorativo via CSS), linha de versão, sumário lateral (`nav aria-label="Nesta página"`, ≥1024 px) ou acordeão "Nesta página" (<1024 px), seções estruturadas e cartão cruzado política ↔ termos.
 - `NotFoundPage`: numeral "404" decorativo (`aria-hidden`), H1 "Página não encontrada", link "Ir para o início" → `/`.
@@ -41,6 +41,7 @@ Tokens em `src/index.css`: fundo `#0b0f14`, superfícies `#121821`/`#18202b`, li
 
 - `verde` (Mata Barata): `--accent: #83c32f`, hover `#9bd13a`.
 - `coral` (Melodia do Sorriso): `--accent: #e85d4a`, hover `#ff7c68`, alternativo menta `#0e9f90`.
+- `roxo` (Para de me Ligar!): `--accent: #a78bfa`, hover `#c4b5fd`.
 
 `src/lib/accents.ts` espelha esses tokens para componentes/lógica. `prefers-reduced-motion` desliga animações e transformações.
 
