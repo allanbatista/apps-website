@@ -75,6 +75,17 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
       );
       expect(unnamedLinks).toEqual([]);
 
+      const duplicateIds = await page.evaluate(() => {
+        const counts = new Map<string, number>();
+        document.querySelectorAll('[id]').forEach((el) => {
+          counts.set(el.id, (counts.get(el.id) ?? 0) + 1);
+        });
+        return Array.from(counts.entries())
+          .filter(([, count]) => count > 1)
+          .map(([id, count]) => ({ id, count }));
+      });
+      expect(duplicateIds).toEqual([]);
+
       const images = page.locator('main img');
       const imageCount = await images.count();
       if (route.path === '/') {

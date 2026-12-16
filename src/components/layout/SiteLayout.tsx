@@ -9,7 +9,13 @@ function ScrollManager() {
 
   useEffect(() => {
     if (hash) {
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      let targetId: string;
+      try {
+        targetId = decodeURIComponent(hash.slice(1));
+      } catch {
+        targetId = '';
+      }
+      const target = targetId ? document.getElementById(targetId) : null;
       if (target) {
         const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
         target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });

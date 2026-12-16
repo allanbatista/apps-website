@@ -12,6 +12,30 @@ import {
   termsRoutes,
 } from './helpers';
 
+const SITE_URL = 'https://apps.allanbatista.com.br';
+
+async function expectRouteMetadata(page: import('@playwright/test').Page, route: (typeof contentRoutes)[number]) {
+  const canonical = `${SITE_URL}${route.meta.path}`;
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', route.meta.title);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', route.meta.description);
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', route.meta.type);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    `${SITE_URL}${route.meta.image}`,
+  );
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', route.meta.imageAlt);
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', route.meta.title);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    'content',
+    `${SITE_URL}${route.meta.image}`,
+  );
+}
+
 test.describe('rotas diretas e metadados', () => {
   for (const route of contentRoutes) {
     test(`carrega ${route.path} com título, descrição e H1 únicos`, async ({ page }) => {
@@ -24,6 +48,7 @@ test.describe('rotas diretas e metadados', () => {
         'width=device-width, initial-scale=1',
       );
       await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expectRouteMetadata(page, route);
     });
   }
 
@@ -255,6 +280,13 @@ test.describe('estado 404', () => {
       expect(response?.status()).toBe(200);
       await expectRoute(page, notFoundRoute);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+      await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        `${SITE_URL}/og/home.png`,
+      );
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
 
       const main = page.getByRole('main');
       await expect(main.getByText('404')).toHaveAttribute('aria-hidden', 'true');

@@ -76,6 +76,36 @@ describe('meta', () => {
     expect(META.termos(melodia).title).toBe(`Termos de Uso — ${melodia.nome} · Apps`);
   });
 
+  it('defines canonical path, Open Graph image and type per route', () => {
+    expect(META.home).toMatchObject({
+      path: '/',
+      image: '/og/home.png',
+      type: 'website',
+    });
+    for (const app of apps) {
+      expect(META.app(app)).toMatchObject({
+        path: `/${app.slug}`,
+        image: `/og/${app.slug}.png`,
+        type: 'website',
+      });
+      expect(META.privacidade(app)).toMatchObject({
+        path: `/${app.slug}/politica-de-privacidade`,
+        image: `/og/${app.slug}.png`,
+        type: 'article',
+      });
+      expect(META.termos(app)).toMatchObject({
+        path: `/${app.slug}/termos-de-uso`,
+        image: `/og/${app.slug}.png`,
+        type: 'article',
+      });
+    }
+    expect('path' in META.naoEncontrada).toBe(false);
+    expect(META.naoEncontrada).toMatchObject({
+      image: '/og/home.png',
+      type: 'website',
+    });
+  });
+
   it('marks only the 404 as noindex', () => {
     expect(META.naoEncontrada.robots).toBe('noindex');
     expect(META.home).not.toHaveProperty('robots');

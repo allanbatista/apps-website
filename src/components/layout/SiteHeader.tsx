@@ -6,7 +6,7 @@ import { normalizeSlug } from '@/lib/paths';
 const NAV_ITEMS = [
   { label: 'Jogos', to: '/#jogos' },
   { label: 'Utilitários', to: '/#utilitarios' },
-  { label: 'Contato', to: '/#contato' },
+  { label: 'Contato', to: '/#contato-footer' },
 ] as const;
 
 export function SiteHeader() {

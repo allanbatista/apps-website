@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { apps } from '@/data/apps';
-import { absoluteUrl, playStoreUrl, playTestUrl } from './links';
+import { absoluteUrl, playTestUrl } from './links';
 
 describe('links', () => {
   it('monta o link de teste oficial de cada app a partir do pacote Android', () => {
     for (const app of apps) {
       expect(playTestUrl(app)).toBe(`https://play.google.com/apps/testing/${app.pacote}`);
-      expect(playStoreUrl(app)).toBe(
-        `https://play.google.com/store/apps/details?id=${app.pacote}`,
-      );
     }
   });
 

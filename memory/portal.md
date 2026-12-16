@@ -28,7 +28,7 @@ Definidas em `src/App.tsx` (`AppRoutes`, exportado separado de `App` para testes
 
 ## Estrutura e layout
 
-- `SiteLayout`: skip link → `ScrollManager` (rola até o hash ou topo em cada navegação) → `SiteHeader` (sticky, 64 px mobile / 72 px desktop, marca "Apps" → `/` e navegação principal Jogos/Utilitários/Contato) → `<main id="conteudo" tabIndex={-1}>` → `SiteFooter` (contato com `id="contato"`).
+- `SiteLayout`: skip link → `ScrollManager` (rola até o hash ou topo em cada navegação) → `SiteHeader` (sticky, 64 px mobile / 72 px desktop, marca "Apps" → `/` e navegação principal Jogos/Utilitários/Contato) → `<main id="conteudo" tabIndex={-1}>` → `SiteFooter` (contato com `id="contato-footer"`).
 - `SiteFooter`: 11 âncoras — 3 apps, 6 políticas, `mailto:` de contato e `https://allanbatista.com.br` (com `rel="noopener noreferrer"`) — e `aria-current="page"` na rota atual.
 - `HomePage`: hero com H1 "Apps", proposta de valor, glows por app e CTAs para `#jogos`/`#utilitarios`; seções por grupo de `grupos` com `id` próprio, `SectionHeading` (`h2`), `Reveal` por cartão (só `transform`, respeitando `prefers-reduced-motion`) e `AppCard`; grupo com um único app usa cartão horizontal (`wide`).
 - `AppPage`: breadcrumb, `AppTile` com imagem real, badges do registro (`segmento`, `plataforma`, `faixaEtaria` só quando existir), descrição, linha "Versão X · Em fase de teste na Google Play", CTA primário "Participar do teste" (`https://play.google.com/apps/testing/<pacote>`), CTAs para política e termos, galeria "Capturas de tela" (`ScreenshotGallery`, scroller com snap e setas), `h2` "Recursos" com a lista verbatim de `recursos[]` e link de volta para `/`.
