@@ -1,0 +1,19 @@
+import type { App, AppSlug } from '../apps';
+import { privacyPolicyMataBarata } from './mata-barata';
+import { privacyPolicyMelodiaDoSorriso } from './melodia-do-sorriso';
+import { createTermsDocument } from './terms';
+import type { PolicyDocument } from './types';
+
+export type { PolicyBlock, PolicyDocument, PolicySection } from './types';
+
+export const privacyPolicies: Record<AppSlug, PolicyDocument> = {
+  'mata-barata': privacyPolicyMataBarata,
+  'melodia-do-sorriso': privacyPolicyMelodiaDoSorriso,
+};
+
+export function getPolicy(app: App, id: PolicyDocument['id']): PolicyDocument {
+  if (id === 'politica-de-privacidade') {
+    return privacyPolicies[app.slug];
+  }
+  return createTermsDocument(app);
+}

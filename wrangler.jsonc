@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "apps-website",
+  "compatibility_date": "2026-07-28",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "apps.allanbatista.com.br", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

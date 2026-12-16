@@ -1,0 +1,60 @@
+import type { App, AppSlug } from '@/data/apps';
+
+export interface RouteMeta {
+  title: string;
+  description: string;
+  robots?: string;
+}
+
+const appDescriptions: Record<AppSlug, string> = {
+  'mata-barata':
+    'Mata Barata é um jogo arcade em pixel art para crianças de 6 a 12 anos: espante baratas com a raquete, com multi-toque e modo offline no Android.',
+  'melodia-do-sorriso':
+    'Melodia do Sorriso é um jogo de escovação para crianças de 2 a 5 anos: dez bichinhos, 10 fases, 19 etapas e 30 alvos, com ajuda adaptativa e offline.',
+};
+
+const privacyDescriptions: Record<AppSlug, string> = {
+  'mata-barata':
+    'Política de privacidade do Mata Barata, versão 1.0, dezembro de 2026: o jogo funciona offline e não coleta, não transmite e não compartilha dados pessoais.',
+  'melodia-do-sorriso':
+    'Política de privacidade do Melodia do Sorriso, versão 1.0, dezembro de 2026: offline e sem coleta, transmissão ou compartilhamento de dados pessoais.',
+};
+
+const termsDescriptions: Record<AppSlug, string> = {
+  'mata-barata':
+    'Termos de uso do Mata Barata, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
+  'melodia-do-sorriso':
+    'Termos de uso do Melodia do Sorriso, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
+};
+
+export const META = {
+  home: {
+    title: 'Apps — apps.allanbatista.com.br',
+    description:
+      'Portal de apps de Allan Batista: Mata Barata e Melodia do Sorriso, com páginas próprias, políticas de privacidade e termos de uso.',
+  },
+  app(app: App): RouteMeta {
+    return {
+      title: `${app.nome} — Apps`,
+      description: appDescriptions[app.slug],
+    };
+  },
+  privacidade(app: App): RouteMeta {
+    return {
+      title: `Política de Privacidade — ${app.nome} · Apps`,
+      description: privacyDescriptions[app.slug],
+    };
+  },
+  termos(app: App): RouteMeta {
+    return {
+      title: `Termos de Uso — ${app.nome} · Apps`,
+      description: termsDescriptions[app.slug],
+    };
+  },
+  naoEncontrada: {
+    title: 'Página não encontrada — Apps',
+    description:
+      'A página procurada não existe no portal de apps de Allan Batista. Volte ao início para ver os aplicativos disponíveis.',
+    robots: 'noindex',
+  },
+} as const;
