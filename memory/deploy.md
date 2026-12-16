@@ -21,7 +21,13 @@ Antes do deploy, exporte na sessão/execução:
 
 Nunca salve token, conta ou segredo em arquivo do repositório. `.env` e `.dev.vars` estão no `.gitignore` e não devem ser versionados nem criados para publicar. O fluxo não usa `wrangler login`.
 
-## Publicação
+## CI/CD (GitHub Actions)
+
+- `.github/workflows/ci.yaml` — `on: pull_request [opened, synchronize, reopened, ready_for_review]` e `push` em `main`. Job `test` ignora PR draft e roda `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`, `playwright install --with-deps chromium` e `pnpm test:e2e`.
+- `.github/workflows/cd.yaml` — `on: workflow_run [completed]` do workflow `CI` em `main`; só executa quando `conclusion == 'success'` e `event == 'push'`. Faz checkout do `head_sha` testado, `pnpm install --frozen-lockfile`, `pnpm build` e `pnpm run deploy` com `secrets.CLOUDFLARE_API_TOKEN` e `secrets.CLOUDFLARE_ACCOUNT_ID` no environment `production`. Concorrência `cd-production` sem cancelamento.
+- Requisitos no GitHub: secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` (repositório ou environment `production`).
+
+## Publicação manual (emergência)
 
 Pré-condições: `pnpm typecheck`, `pnpm lint`, `pnpm test` e `pnpm build` verdes; `dist/index.html` e `dist/_headers` presentes. O script de deploy nunca é chamado por `build`, `test`, `preview` ou `test:e2e`.
 

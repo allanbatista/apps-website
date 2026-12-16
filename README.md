@@ -53,6 +53,11 @@ Todos os comandos abaixo correspondem a scripts de `package.json`. Requisitos: N
 
 > Use sempre `pnpm run deploy`, com `run` explícito (sem o atalho embutido do pnpm para workspaces).
 
+### CI/CD
+
+- `.github/workflows/ci.yaml` (CI): roda `typecheck`, `lint`, `test`, `build` e `test:e2e` em PRs não-draft (`ready_for_review`) e em push na `main`.
+- `.github/workflows/cd.yaml` (CD): após CI concluído com sucesso em `main`, refaz `build` do commit testado e executa `pnpm run deploy` com os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`.
+
 ### Credenciais de deploy
 
 O deploy lê as credenciais apenas de variáveis de ambiente da execução:
