@@ -70,7 +70,7 @@ export function HomePage() {
               className={
                 wide
                   ? 'mt-8 grid list-none grid-cols-1 gap-6 p-0'
-                  : 'mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:gap-8'
+                  : 'mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8'
               }
             >
               {grupo.apps.map((app, index) => (

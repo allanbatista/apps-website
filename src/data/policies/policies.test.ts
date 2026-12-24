@@ -148,7 +148,8 @@ describe('policies', () => {
         const contact = doc.sections.at(-1);
         expect(contact?.id).toBe('contato');
         const links = contact?.blocks.filter((block) => block.type === 'link') ?? [];
-        expect(links.some((block) => block.type === 'link' && block.to === `mailto:${SITE.emailContato}`)).toBe(true);
+        const email = app.slug === 'corre-pudim' ? 'allan@allanbatista.com.br' : SITE.emailContato;
+        expect(links.some((block) => block.type === 'link' && block.to === `mailto:${email}`)).toBe(true);
       }
       const privacy = getPolicy(app, 'politica-de-privacidade');
       const versionLine = [`Versão ${privacy.versao}`, privacy.data, privacy.idioma].join(' · ');

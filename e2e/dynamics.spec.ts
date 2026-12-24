@@ -84,7 +84,7 @@ test.describe('revelação progressiva', () => {
 
     const reveals = page.locator('.reveal');
     const total = await reveals.count();
-    expect(total).toBe(3);
+    expect(total).toBe(apps.length);
     for (let index = 0; index < total; index += 1) {
       const style = await reveals.nth(index).evaluate((el) => {
         const computed = getComputedStyle(el);
@@ -113,9 +113,8 @@ test.describe('cartão horizontal e galeria', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    const terceiro = page.locator('main a[data-destaque]').nth(2);
-    await expect(terceiro).toContainText('Para de me Ligar!');
-    const desktop = await terceiro.evaluate((el) => {
+    const utility = page.getByRole('main').getByRole('link', { name: /^Para de me Ligar!/ });
+    const desktop = await utility.evaluate((el) => {
       const columns = getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean);
       const img = el.querySelector('img')!.getBoundingClientRect();
       const title = el.querySelector('h3')!.getBoundingClientRect();
@@ -125,7 +124,7 @@ test.describe('cartão horizontal e galeria', () => {
     expect(desktop.titleLeft).toBeGreaterThan(desktop.imgRight);
 
     await page.setViewportSize({ width: 375, height: 812 });
-    const mobile = await terceiro.evaluate((el) => {
+    const mobile = await utility.evaluate((el) => {
       const columns = getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean);
       const rect = el.getBoundingClientRect();
       return { columns: columns.length, width: rect.width };
@@ -134,10 +133,11 @@ test.describe('cartão horizontal e galeria', () => {
     expect(mobile.width).toBeLessThanOrEqual(375);
   });
 
-  test('páginas de app exibem versão, fase de teste, capturas WebP e controles da galeria', async ({
+  test('páginas de app em teste exibem versão, capturas WebP e controles da galeria', async ({
     page,
   }) => {
-    for (const app of apps) {
+    await page.setViewportSize({ width: 320, height: 844 });
+    for (const app of apps.filter((app) => !app.inDevelopment)) {
       await page.goto(`/${app.slug}`, { waitUntil: 'networkidle' });
       const main = page.getByRole('main');
       await expect(

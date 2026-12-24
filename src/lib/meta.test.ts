@@ -5,6 +5,7 @@ import { META } from './meta';
 const mataBarata = apps[0];
 const melodia = apps[1];
 const paraDeMeLigar = apps[2];
+const correPudim = apps[3];
 
 const normativeTitles = [
   'Apps — apps.allanbatista.com.br',
@@ -17,11 +18,14 @@ const normativeTitles = [
   'Termos de Uso — Melodia do Sorriso · Apps',
   'Política de Privacidade — Para de me Ligar! · Apps',
   'Termos de Uso — Para de me Ligar! · Apps',
+  'Corre, Pudim! — Apps',
+  'Política de Privacidade — Corre, Pudim! · Apps',
+  'Termos de Uso — Corre, Pudim! · Apps',
   'Página não encontrada — Apps',
 ];
 
 const normativeDescriptions = [
-  'Portal de apps de Allan Batista: Mata Barata, Melodia do Sorriso e Para de me Ligar!, com páginas próprias, políticas de privacidade e termos de uso.',
+  'Portal de apps de Allan Batista: Mata Barata, Melodia do Sorriso, Para de me Ligar! e Corre, Pudim!, com hotsites, políticas de privacidade e termos de uso.',
   'Mata Barata é um jogo arcade em pixel art para crianças de 6 a 12 anos: espante baratas com a raquete, com multi-toque e modo offline no Android.',
   'Melodia do Sorriso é um jogo de escovação para crianças de 2 a 5 anos: dez bichinhos, 10 fases, 19 etapas e 30 alvos, com ajuda adaptativa e offline.',
   'Para de me Ligar! é um utilitário Android que bloqueia chamadas de números fora da agenda, sem ler contatos e com funcionamento offline.',
@@ -31,6 +35,9 @@ const normativeDescriptions = [
   'Termos de uso do Melodia do Sorriso, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
   'Política de privacidade do Para de me Ligar!, versão 1.0, dezembro de 2026: utilitário offline, sem coleta, transmissão ou compartilhamento de dados.',
   'Termos de uso do Para de me Ligar!, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
+  'Corre, Pudim! é um jogo infantil de corrida 3D para Android. Corra com Cacau, Pipoca ou Pingo, salte para pegar estrelas e mantenha Caramelo à distância.',
+  'Política de privacidade de Corre, Pudim!, jogo infantil para Android que funciona offline e não coleta dados pessoais.',
+  'Termos de uso de Corre, Pudim!, jogo infantil gratuito para Android que funciona offline, sem anúncios nem compras.',
   'A página procurada não existe no portal de apps de Allan Batista. Volte ao início para ver os aplicativos disponíveis.',
 ];
 
@@ -45,6 +52,9 @@ const allMeta = [
   META.termos(melodia),
   META.privacidade(paraDeMeLigar),
   META.termos(paraDeMeLigar),
+  META.app(correPudim),
+  META.privacidade(correPudim),
+  META.termos(correPudim),
   META.naoEncontrada,
 ];
 
@@ -57,8 +67,8 @@ describe('meta', () => {
   it('keeps titles and descriptions unique', () => {
     const titles = allMeta.map((entry) => entry.title);
     const descriptions = allMeta.map((entry) => entry.description);
-    expect(new Set(titles).size).toBe(11);
-    expect(new Set(descriptions).size).toBe(11);
+    expect(new Set(titles).size).toBe(allMeta.length);
+    expect(new Set(descriptions).size).toBe(allMeta.length);
   });
 
   it('keeps descriptions between 50 and 160 characters', () => {

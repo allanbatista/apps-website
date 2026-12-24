@@ -12,6 +12,8 @@ export interface RouteMeta {
 }
 
 const appDescriptions: Record<AppSlug, string> = {
+  'corre-pudim':
+    'Corre, Pudim! é um jogo infantil de corrida 3D para Android. Corra com Cacau, Pipoca ou Pingo, salte para pegar estrelas e mantenha Caramelo à distância.',
   'mata-barata':
     'Mata Barata é um jogo arcade em pixel art para crianças de 6 a 12 anos: espante baratas com a raquete, com multi-toque e modo offline no Android.',
   'melodia-do-sorriso':
@@ -21,6 +23,8 @@ const appDescriptions: Record<AppSlug, string> = {
 };
 
 const privacyDescriptions: Record<AppSlug, string> = {
+  'corre-pudim':
+    'Política de privacidade de Corre, Pudim!, jogo infantil para Android que funciona offline e não coleta dados pessoais.',
   'mata-barata':
     'Política de privacidade do Mata Barata, versão 1.0, dezembro de 2026: o jogo funciona offline e não coleta, não transmite e não compartilha dados pessoais.',
   'melodia-do-sorriso':
@@ -30,6 +34,8 @@ const privacyDescriptions: Record<AppSlug, string> = {
 };
 
 const termsDescriptions: Record<AppSlug, string> = {
+  'corre-pudim':
+    'Termos de uso de Corre, Pudim!, jogo infantil gratuito para Android que funciona offline, sem anúncios nem compras.',
   'mata-barata':
     'Termos de uso do Mata Barata, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
   'melodia-do-sorriso':
@@ -42,7 +48,7 @@ export const META = {
   home: {
     title: 'Apps — apps.allanbatista.com.br',
     description:
-      'Portal de apps de Allan Batista: Mata Barata, Melodia do Sorriso e Para de me Ligar!, com páginas próprias, políticas de privacidade e termos de uso.',
+      'Portal de apps de Allan Batista: Mata Barata, Melodia do Sorriso, Para de me Ligar! e Corre, Pudim!, com hotsites, políticas de privacidade e termos de uso.',
     path: '/',
     image: '/og/home.png',
     imageAlt: 'Apps para Android feitos por Allan Batista: Mata Barata, Melodia do Sorriso e Para de me Ligar!',
@@ -54,7 +60,7 @@ export const META = {
       description: appDescriptions[app.slug],
       path: appPath(app.slug),
       image: `/og/${app.slug}.png`,
-      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      imageAlt: app.slug === 'corre-pudim' ? app.altImagem : `Capa de ${app.nome} no portal Apps`,
       type: 'website',
     };
   },
@@ -64,7 +70,7 @@ export const META = {
       description: privacyDescriptions[app.slug],
       path: privacyPath(app.slug),
       image: `/og/${app.slug}.png`,
-      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      imageAlt: app.slug === 'corre-pudim' ? app.altImagem : `Capa de ${app.nome} no portal Apps`,
       type: 'article',
     };
   },
@@ -74,7 +80,7 @@ export const META = {
       description: termsDescriptions[app.slug],
       path: termsPath(app.slug),
       image: `/og/${app.slug}.png`,
-      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      imageAlt: app.slug === 'corre-pudim' ? app.altImagem : `Capa de ${app.nome} no portal Apps`,
       type: 'article',
     };
   },
