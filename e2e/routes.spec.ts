@@ -249,7 +249,7 @@ test.describe('rodapé', () => {
     await expect(personalLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     const appsNav = footer.getByRole('navigation', { name: 'Apps e políticas' });
-    await expect(appsNav.getByRole('link')).toHaveCount(12);
+    await expect(appsNav.getByRole('link')).toHaveCount(15);
     await expect(footer.getByRole('link', { name: 'Para de me Ligar!', exact: true })).toHaveAttribute(
       'href',
       '/para-de-me-ligar',

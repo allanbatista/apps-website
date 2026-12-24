@@ -62,7 +62,7 @@ test.describe('home', () => {
     ).toEqual(['/para-de-me-ligar']);
 
     const cards = page.locator('main a[data-destaque]');
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(apps.length);
     expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
