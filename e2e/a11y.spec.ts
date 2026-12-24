@@ -97,9 +97,8 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
       } else if (route.app && route.path === `/${route.app.slug}`) {
         const app = route.app;
         const expectedAltText = [
-          app.concept?.cover.alt ?? app.altImagem,
+          app.altImagem,
           ...app.capturas.map(({ alt }) => alt),
-          ...(app.concept ? [app.concept.screens.alt] : []),
         ];
         await expect(images).toHaveCount(expectedAltText.length);
         for (const alt of expectedAltText) {

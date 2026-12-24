@@ -20,7 +20,6 @@ import { findApp } from '@/lib/catalog';
 import { playTestUrl } from '@/lib/links';
 import { META } from '@/lib/meta';
 import { normalizeSlug, privacyPath, termsPath } from '@/lib/paths';
-import { cn } from '@/lib/utils';
 import { NotFoundPage } from './NotFoundPage';
 
 export function AppPage() {
@@ -51,26 +50,11 @@ export function AppPage() {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <section
-          className={cn(
-            'mt-8 grid items-center gap-8 lg:mt-10 lg:gap-12',
-            app.concept
-              ? 'md:grid-cols-2'
-              : 'md:grid-cols-[280px_minmax(0,1fr)] lg:grid-cols-[360px_minmax(0,1fr)]',
-          )}
-        >
-          {app.concept ? (
-            <img
-              {...app.concept.cover}
-              className="w-full rounded-[24px] border border-line lg:rounded-[32px]"
-              fetchPriority="high"
-            />
-          ) : (
-            <div className="accent-tint relative flex h-[240px] items-center justify-center overflow-hidden rounded-[32px] md:h-[280px] lg:h-[360px]">
-              <div aria-hidden="true" className="accent-glow absolute inset-0" />
-              <AppTile app={app} className="relative size-[200px] lg:size-[240px]" />
-            </div>
-          )}
+        <section className="mt-8 grid items-center gap-8 md:grid-cols-[280px_minmax(0,1fr)] lg:mt-10 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-12">
+          <div className="accent-tint relative flex h-[240px] items-center justify-center overflow-hidden rounded-[32px] md:h-[280px] lg:h-[360px]">
+            <div aria-hidden="true" className="accent-glow absolute inset-0" />
+            <AppTile app={app} className="relative size-[200px] lg:size-[240px]" />
+          </div>
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -132,24 +116,6 @@ export function AppPage() {
             <Separator className="mt-12 lg:mt-16" />
             <section aria-labelledby="capturas" className="mt-12 lg:mt-16">
               <ScreenshotGallery app={app} />
-            </section>
-          </>
-        ) : null}
-
-        {app.concept ? (
-          <>
-            <Separator className="mt-12 lg:mt-16" />
-            <section aria-labelledby="conceito" className="mt-12 lg:mt-16">
-              <SectionHeading id="conceito">Conceito das telas</SectionHeading>
-              <p className="mt-2 text-sm text-text-low lg:text-[15px]">
-                Ilustração da escolha do personagem, da corrida, da pausa e do resultado.
-              </p>
-              <img
-                {...app.concept.screens}
-                className="mt-6 w-full rounded-[16px] border border-line lg:rounded-[24px]"
-                loading="lazy"
-                decoding="async"
-              />
             </section>
           </>
         ) : null}

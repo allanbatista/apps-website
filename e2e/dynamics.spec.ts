@@ -136,6 +136,7 @@ test.describe('cartão horizontal e galeria', () => {
   test('páginas de app em teste exibem versão, capturas WebP e controles da galeria', async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
     for (const app of apps.filter((app) => !app.inDevelopment)) {
       await page.goto(`/${app.slug}`, { waitUntil: 'networkidle' });
       const main = page.getByRole('main');

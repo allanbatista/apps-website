@@ -35,7 +35,7 @@ const normativeDescriptions = [
   'Termos de uso do Melodia do Sorriso, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
   'Política de privacidade do Para de me Ligar!, versão 1.0, dezembro de 2026: utilitário offline, sem coleta, transmissão ou compartilhamento de dados.',
   'Termos de uso do Para de me Ligar!, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
-  'Corre, Pudim! é um jogo infantil de corrida para Android. Guie um amigo com um dedo, colete estrelas no parque e ganhe um abraço da bolha rosa.',
+  'Corre, Pudim! é um jogo infantil de corrida 3D para Android. Colete estrelas em um parque sem fim e corra de Caramelo, um pudim que quer dar um abraço.',
   'Política de privacidade de Corre, Pudim!, jogo infantil para Android que funciona offline e não coleta dados pessoais.',
   'Termos de uso de Corre, Pudim!, jogo infantil gratuito para Android que funciona offline, sem anúncios nem compras.',
   'A página procurada não existe no portal de apps de Allan Batista. Volte ao início para ver os aplicativos disponíveis.',

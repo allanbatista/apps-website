@@ -10,23 +10,31 @@ interface ScreenshotGalleryProps {
 
 export function ScreenshotGallery({ app }: ScreenshotGalleryProps) {
   const scrollerRef = useRef<HTMLUListElement>(null);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
+  const [scrollState, setScrollState] = useState({
+    hasOverflow: false,
+    canScrollPrev: false,
+    canScrollNext: false,
+  });
 
   const updateScrollState = useCallback(() => {
     const scroller = scrollerRef.current;
     if (!scroller) {
       return;
     }
-    setCanScrollPrev(scroller.scrollLeft > 4);
-    setCanScrollNext(scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 4);
+    const { scrollLeft, clientWidth, scrollWidth } = scroller;
+    const maxScroll = scrollWidth - clientWidth;
+    setScrollState({
+      hasOverflow: maxScroll > 4,
+      canScrollPrev: scrollLeft > 4,
+      canScrollNext: maxScroll - scrollLeft > 4,
+    });
   }, []);
 
   useEffect(() => {
     updateScrollState();
     window.addEventListener('resize', updateScrollState);
     return () => window.removeEventListener('resize', updateScrollState);
-  }, [updateScrollState]);
+  }, [app.capturas, updateScrollState]);
 
   const scrollByPage = (direction: 1 | -1) => {
     const scroller = scrollerRef.current;
@@ -40,7 +48,7 @@ export function ScreenshotGallery({ app }: ScreenshotGalleryProps) {
     });
   };
 
-  const multiple = app.capturas.length > 1;
+  const { hasOverflow, canScrollPrev, canScrollNext } = scrollState;
 
   return (
     <div>
@@ -55,13 +63,13 @@ export function ScreenshotGallery({ app }: ScreenshotGalleryProps) {
           {app.screenshotContext ? (
             <p className="mt-2 text-sm text-text-low lg:text-[15px]">{app.screenshotContext}</p>
           ) : null}
-          {multiple ? (
+          {hasOverflow ? (
             <p className="mt-2 text-sm text-text-low lg:text-[15px]">
               Deslize com o dedo ou use as setas.
             </p>
           ) : null}
         </div>
-        {multiple ? (
+        {hasOverflow ? (
           <div className="flex items-center gap-2">
             <Button
               type="button"
@@ -107,6 +115,7 @@ export function ScreenshotGallery({ app }: ScreenshotGalleryProps) {
                 width={captura.width}
                 height={captura.height}
                 decoding="async"
+                onLoad={updateScrollState}
                 className={cn(
                   'w-auto rounded-[24px] border border-line bg-surface-1 object-contain shadow-[0_24px_60px_-28px_rgba(0,0,0,0.85)]',
                   portrait

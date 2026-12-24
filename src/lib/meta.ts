@@ -13,7 +13,7 @@ export interface RouteMeta {
 
 const appDescriptions: Record<AppSlug, string> = {
   'corre-pudim':
-    'Corre, Pudim! é um jogo infantil de corrida para Android. Guie um amigo com um dedo, colete estrelas no parque e ganhe um abraço da bolha rosa.',
+    'Corre, Pudim! é um jogo infantil de corrida 3D para Android. Colete estrelas em um parque sem fim e corra de Caramelo, um pudim que quer dar um abraço.',
   'mata-barata':
     'Mata Barata é um jogo arcade em pixel art para crianças de 6 a 12 anos: espante baratas com a raquete, com multi-toque e modo offline no Android.',
   'melodia-do-sorriso':
@@ -60,7 +60,7 @@ export const META = {
       description: appDescriptions[app.slug],
       path: appPath(app.slug),
       image: `/og/${app.slug}.png`,
-      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      imageAlt: app.slug === 'corre-pudim' ? app.altImagem : `Capa de ${app.nome} no portal Apps`,
       type: 'website',
     };
   },
@@ -70,7 +70,7 @@ export const META = {
       description: privacyDescriptions[app.slug],
       path: privacyPath(app.slug),
       image: `/og/${app.slug}.png`,
-      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      imageAlt: app.slug === 'corre-pudim' ? app.altImagem : `Capa de ${app.nome} no portal Apps`,
       type: 'article',
     };
   },
@@ -80,7 +80,7 @@ export const META = {
       description: termsDescriptions[app.slug],
       path: termsPath(app.slug),
       image: `/og/${app.slug}.png`,
-      imageAlt: `Capa de ${app.nome} no portal Apps`,
+      imageAlt: app.slug === 'corre-pudim' ? app.altImagem : `Capa de ${app.nome} no portal Apps`,
       type: 'article',
     };
   },

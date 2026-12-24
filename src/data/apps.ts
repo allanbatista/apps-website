@@ -34,7 +34,6 @@ export interface App {
   pacote: string;
   versao: string;
   inDevelopment?: boolean;
-  concept?: { cover: Captura; screens: Captura };
   icone: string;
   altImagem: string;
   destaque: DestaqueToken;
@@ -166,19 +165,20 @@ export const apps: readonly App[] = [
     slug: 'corre-pudim',
     nome: 'Corre, Pudim!',
     grupo: 'jogos',
-    resumo: 'Corra pelo parque, junte estrelas e ganhe um abraço de uma bolha gigante!',
+    resumo: 'Colete estrelas pelo parque enquanto Caramelo, um pudim de sobremesa, corre atrás de você.',
     segmento: 'Jogo infantil',
     descricao:
-      'Escolha Pudim, Pipoca ou Pingo para uma corrida de pega-pega. Deslize o dedo para guiar seu amigo, pule poças e contorne vasos. Quando as três bolhinhas de proteção estouram, a bolha rosa alcança você para dar um abraço.',
+      'Toque em Jogar para começar uma corrida 3D pelas curvas de um parque sem fim. Encoste o dedo sobre o personagem para começar o gesto e deslize para guiá-lo. Cada estrela coletada afasta Caramelo, um pudim de sobremesa com braços. Quando uma estrela passa, ele se aproxima. Se bater em uma poça ou em um vaso, você perde até duas estrelas e Caramelo chega mais perto. Quando ele alcança você, dá um abraço.',
     recursos: [
-      'Três amigos para escolher, todos com os mesmos controles',
-      'Corrida com um dedo, com estrelas para coletar pelo caminho',
-      'Três bolhinhas de proteção em cada corrida',
+      'Pudim, a capivara, atrai estrelas próximas',
+      'Pipoca, a coelha, pode dar um segundo salto no ar',
+      'Pingo, o pintinho, plana enquanto você mantém o toque durante o salto',
+      'Música e efeitos sonoros',
       'Funciona offline, sem cadastro',
     ],
     plataforma: 'Android',
     pacote: 'br.com.allanbatista.correpudim',
-    versao: '0.1.0',
+    versao: '0.2.0',
     inDevelopment: true,
     icone: '/apps/corre-pudim.png',
     altImagem: 'Pudim, a capivara caramelo de lenço coral, sorrindo sobre fundo amarelo',
@@ -186,43 +186,29 @@ export const apps: readonly App[] = [
     capturas: [
       {
         src: '/apps/corre-pudim/captura-inicio.webp',
-        alt: 'Tela inicial do jogo com Pudim, Pipoca e Pingo, Pudim selecionado e botão Jogar',
-        width: 720,
-        height: 1280,
+        alt: 'Tela inicial com Pudim, Pipoca e Pingo. Pipoca está selecionada e exibe a habilidade de salto duplo.',
+        width: 432,
+        height: 960,
       },
       {
         src: '/apps/corre-pudim/captura-corrida.webp',
-        alt: 'Pipoca corre em direção a uma poça, com três bolhas de proteção e uma mão indicando o gesto de pular',
-        width: 720,
-        height: 1280,
+        alt: 'Caramelo corre atrás de Pipoca pelo parque 3D. Uma mão indica onde tocar para mover Pipoca para os lados ou saltar.',
+        width: 432,
+        height: 960,
       },
       {
-        src: '/apps/corre-pudim/captura-pausa.webp',
-        alt: 'Corrida pausada com Pipoca acima do painel e botões Continuar e Início',
-        width: 720,
-        height: 1280,
+        src: '/apps/corre-pudim/captura-salto-duplo.webp',
+        alt: 'Pipoca salta acima da trilha, com estrelas e uma poça no caminho.',
+        width: 432,
+        height: 960,
       },
       {
         src: '/apps/corre-pudim/captura-resultado.webp',
-        alt: 'Pipoca abraça a bolha rosa na tela de resultado, com oito estrelas e botões De novo e Início',
-        width: 720,
-        height: 1280,
+        alt: 'Caramelo e Pipoca aparecem juntos na tela de resultado, com a pontuação e os botões De novo e Início.',
+        width: 432,
+        height: 960,
       },
     ],
-    screenshotContext: 'Capturas da versão 0.1.0 em execução no Godot para desktop.',
-    concept: {
-      cover: {
-        src: '/apps/corre-pudim/conceito.webp',
-        alt: 'Pipoca, Pudim e Pingo correm da bolha rosa ao lado da trilha de estrelas do parque',
-        width: 1536,
-        height: 1024,
-      },
-      screens: {
-        src: '/apps/corre-pudim/telas-conceituais.webp',
-        alt: 'Conceito de quatro telas do jogo: escolha do personagem, corrida, pausa e resultado com o total de estrelas',
-        width: 1774,
-        height: 887,
-      },
-    },
+    screenshotContext: 'Capturas da versão 0.2.0 em execução no Godot para desktop.',
   },
 ];
