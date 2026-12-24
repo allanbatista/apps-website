@@ -14,7 +14,7 @@ test('Corre, Pudim! leva do catálogo às políticas sem link de teste', async (
 
   await expect(page).toHaveURL(/\/corre-pudim$/);
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Corre, Pudim!');
-  await expect(main.getByText('Versão 0.3.0 · Em desenvolvimento')).toBeVisible();
+  await expect(main.getByText('Versão 0.3.1 · Em desenvolvimento')).toBeVisible();
   await expect(main.locator('a[href*="play.google.com"]')).toHaveCount(0);
   await expect(main).toContainText(/Jogar.*corrida 3D.*parque sem fim.*Encoste o dedo sobre o personagem/);
   await expect(main).toContainText(/personagem acelera aos poucos.*Caramelo.*mantém o passo/);
@@ -55,7 +55,7 @@ test('Corre, Pudim! exibe as quatro capturas do jogo e permite navegar no celula
 
   const main = page.getByRole('main');
   const gallery = main.getByRole('region', { name: 'Capturas de tela' });
-  await expect(gallery.getByText('Capturas da versão 0.3.0 em execução no Godot para desktop.')).toBeVisible();
+  await expect(gallery.getByText('Capturas da versão 0.3.1 em execução no Godot para desktop.')).toBeVisible();
   const instructions = gallery.getByText('Deslize com o dedo ou use as setas.');
   const previous = gallery.getByRole('button', { name: 'Captura anterior' });
   const next = gallery.getByRole('button', { name: 'Próxima captura' });

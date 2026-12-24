@@ -180,7 +180,7 @@ export const apps: readonly App[] = [
     ],
     plataforma: 'Android',
     pacote: 'br.com.allanbatista.correpudim',
-    versao: '0.3.0',
+    versao: '0.3.1',
     inDevelopment: true,
     icone: '/apps/corre-pudim.png',
     altImagem: 'Cacau, a capivara caramelo de lenço coral, sorrindo sobre fundo amarelo',
@@ -211,6 +211,6 @@ export const apps: readonly App[] = [
         height: 960,
       },
     ],
-    screenshotContext: 'Capturas da versão 0.3.0 em execução no Godot para desktop.',
+    screenshotContext: 'Capturas da versão 0.3.1 em execução no Godot para desktop.',
   },
 ];
