@@ -158,7 +158,13 @@ export const apps: readonly App[] = [
       },
       {
         src: '/apps/super-worms/captura-2.webp',
-        alt: 'Combate avançado no Super Worms com minhoca Veterana, rifle de plasma, caixa ciano e explosão estilizada',
+        alt: 'Túnel escavado no Super Worms revelando uma caixa de suprimentos ciano com holograma',
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: '/apps/super-worms/captura-3.webp',
+        alt: 'Combate avançado no Super Worms com minhoca Veterana, rifle de plasma e inimigo Combatente',
         width: 1280,
         height: 720,
       },
