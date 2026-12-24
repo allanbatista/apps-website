@@ -89,7 +89,7 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
       const images = page.locator('main img');
       const imageCount = await images.count();
       if (route.path === '/') {
-        expect(imageCount).toBe(3);
+        expect(imageCount).toBe(apps.length);
         for (let index = 0; index < apps.length; index += 1) {
           await expect(images.nth(index)).toHaveAttribute('alt', apps[index]!.altImagem);
         }
@@ -130,7 +130,7 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
   test('cartões têm nome acessível único com título, badges, resumo e CTA', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const cards = page.locator('main a[data-destaque]');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(apps.length);
     for (let index = 0; index < apps.length; index += 1) {
       const app = apps[index]!;
       const card = cards.nth(index);

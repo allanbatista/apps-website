@@ -84,7 +84,7 @@ test.describe('revelação progressiva', () => {
 
     const reveals = page.locator('.reveal');
     const total = await reveals.count();
-    expect(total).toBe(3);
+    expect(total).toBe(4);
     for (let index = 0; index < total; index += 1) {
       const style = await reveals.nth(index).evaluate((el) => {
         const computed = getComputedStyle(el);
@@ -113,7 +113,7 @@ test.describe('cartão horizontal e galeria', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    const terceiro = page.locator('main a[data-destaque]').nth(2);
+    const terceiro = page.locator('main a[data-destaque]').nth(3);
     await expect(terceiro).toContainText('Para de me Ligar!');
     const desktop = await terceiro.evaluate((el) => {
       const columns = getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean);

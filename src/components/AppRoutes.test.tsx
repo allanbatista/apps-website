@@ -12,6 +12,9 @@ const footerHrefs = [
   '/melodia-do-sorriso',
   '/melodia-do-sorriso/politica-de-privacidade',
   '/melodia-do-sorriso/termos-de-uso',
+  '/super-worms',
+  '/super-worms/politica-de-privacidade',
+  '/super-worms/termos-de-uso',
   '/para-de-me-ligar',
   '/para-de-me-ligar/politica-de-privacidade',
   '/para-de-me-ligar/termos-de-uso',
@@ -37,7 +40,7 @@ afterEach(() => {
 });
 
 describe('AppRoutes', () => {
-  it('renders the home with grouped cards, header brand and the 11 footer anchors', () => {
+  it('renders the home with grouped cards, header brand and the 14 footer anchors', () => {
     renderAt('/');
 
     expect(document.title).toBe('Apps — apps.allanbatista.com.br');
@@ -51,16 +54,18 @@ describe('AppRoutes', () => {
 
     const main = screen.getByRole('main');
     const cards = Array.from(main.querySelectorAll('a[data-destaque]'));
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(4);
     expect(cards.map((card) => card.getAttribute('href'))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/super-worms',
       '/para-de-me-ligar',
     ]);
     const jogos = within(main).getByRole('region', { name: 'Jogos' });
     expect(within(jogos).getAllByRole('link').map((card) => card.getAttribute('href'))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/super-worms',
     ]);
     const utilitarios = within(main).getByRole('region', { name: 'Utilitários' });
     expect(within(utilitarios).getAllByRole('link').map((card) => card.getAttribute('href'))).toEqual([
@@ -72,7 +77,7 @@ describe('AppRoutes', () => {
 
     const footer = screen.getByRole('contentinfo');
     const anchors = within(footer).getAllByRole('link');
-    expect(anchors).toHaveLength(11);
+    expect(anchors).toHaveLength(14);
     expect(anchors.map((anchor) => anchor.getAttribute('href'))).toEqual(footerHrefs);
     expect(
       within(footer).getByRole('link', { name: 'Política de Privacidade do Mata Barata' }),

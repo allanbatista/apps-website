@@ -56,12 +56,13 @@ test.describe('layouts responsivos', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    expect(boxes).toHaveLength(3);
+    expect(boxes).toHaveLength(4);
     expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThanOrEqual(2);
     expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
     expect(boxes[0]!.width).toBeGreaterThan(400);
     expect(boxes[1]!.width).toBeGreaterThan(400);
     expect(boxes[2]!.y).toBeGreaterThan(boxes[0]!.y + 100);
+    expect(boxes[3]!.y).toBeGreaterThan(boxes[2]!.y + 100);
   });
 
   test('home em 375: cabeçalho 64 px e cartões empilhados sem overflow', async ({ page }) => {
@@ -76,10 +77,11 @@ test.describe('layouts responsivos', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    expect(boxes).toHaveLength(3);
+    expect(boxes).toHaveLength(4);
     expect(Math.abs(boxes[0]!.x - boxes[1]!.x)).toBeLessThanOrEqual(2);
     expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + 100);
     expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + 100);
+    expect(boxes[3]!.y).toBeGreaterThan(boxes[2]!.y + 100);
     expect(boxes[0]!.width).toBeLessThanOrEqual(375);
   });
 
@@ -187,6 +189,7 @@ test.describe('identidade visual por app', () => {
     expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute('data-destaque')))).toEqual([
       'verde',
       'coral',
+      'ciano',
       'roxo',
     ]);
 
@@ -202,10 +205,11 @@ test.describe('identidade visual por app', () => {
     expect(homeTokens).toEqual([
       { accent: '#83c32f', alt: '#83c32f' },
       { accent: '#e85d4a', alt: '#0e9f90' },
+      { accent: '#26c6da', alt: '#f5c542' },
       { accent: '#a78bfa', alt: '#a78bfa' },
     ]);
 
-    for (const index of [0, 1, 2]) {
+    for (const index of [0, 1, 2, 3]) {
       const app = apps[index]!;
       await page.goto(`/${app.slug}`, { waitUntil: 'networkidle' });
       const container = page.locator(`main [data-destaque="${app.destaque}"]`).first();
@@ -214,7 +218,13 @@ test.describe('identidade visual por app', () => {
       const badge = page.getByRole('main').locator('[data-slot="badge"]').first();
       const badgeColor = await badge.evaluate((el) => getComputedStyle(el).color);
       const expectedRgb =
-        index === 0 ? 'rgb(131, 195, 47)' : index === 1 ? 'rgb(232, 93, 74)' : 'rgb(167, 139, 250)';
+        index === 0
+          ? 'rgb(131, 195, 47)'
+          : index === 1
+            ? 'rgb(232, 93, 74)'
+            : index === 2
+              ? 'rgb(38, 198, 218)'
+              : 'rgb(167, 139, 250)';
       expect(badgeColor).toBe(expectedRgb);
     }
   });

@@ -54,7 +54,7 @@ test.describe('home', () => {
     const utilitarios = page.getByRole('region', { name: 'Utilitários' });
     expect(
       await jogos.locator('li a[data-destaque]').evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
-    ).toEqual(['/mata-barata', '/melodia-do-sorriso']);
+    ).toEqual(['/mata-barata', '/melodia-do-sorriso', '/super-worms']);
     expect(
       await utilitarios
         .locator('li a[data-destaque]')
@@ -62,10 +62,11 @@ test.describe('home', () => {
     ).toEqual(['/para-de-me-ligar']);
 
     const cards = page.locator('main a[data-destaque]');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
     expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/super-worms',
       '/para-de-me-ligar',
     ]);
 
@@ -220,10 +221,48 @@ test.describe('páginas de app', () => {
     }
   });
 
-  test('Para de me Ligar! mostra apenas dados verificados e recursos do catálogo', async ({ page }) => {
+  test('Super Worms mostra apenas dados verificados e recursos do catálogo', async ({ page }) => {
     const app = apps[2]!;
-    await page.goto('/para-de-me-ligar', { waitUntil: 'networkidle' });
+    await page.goto('/super-worms', { waitUntil: 'networkidle' });
     await expectRoute(page, appRoutes[2]);
+
+    const main = page.getByRole('main');
+    const text = await main.innerText();
+    for (const phrase of [
+      '200x200',
+      'picareta',
+      'corda ninja',
+      'Recruta',
+      'Veterano',
+      'Android',
+      'Super Worms',
+    ]) {
+      expect(text).toContain(phrase);
+    }
+    expect(main.getByText('Jogo de ação', { exact: true })).toBeVisible();
+    expect(main.getByText('Android', { exact: true })).toBeVisible();
+    expect(text).not.toContain('Mata Barata');
+    expect(text).not.toContain('Melodia do Sorriso');
+    expect(text).not.toMatch(/anúncio|compra|assinatura/i);
+
+    const items = main.locator('section[aria-labelledby="recursos"] li');
+    expect(await items.allTextContents()).toEqual(app.recursos.map((item) => item.trim()));
+    for (const item of app.recursos) {
+      await expect(main.getByText(item, { exact: true })).toBeVisible();
+    }
+    const testCta = main.getByRole('link', { name: 'Participar do teste' });
+    await expect(testCta).toHaveAttribute(
+      'href',
+      `https://play.google.com/apps/testing/${app.pacote}`,
+    );
+    const shots = main.locator('#galeria-capturas img');
+    await expect(shots).toHaveCount(app.capturas.length);
+  });
+
+  test('Para de me Ligar! mostra apenas dados verificados e recursos do catálogo', async ({ page }) => {
+    const app = apps[3]!;
+    await page.goto('/para-de-me-ligar', { waitUntil: 'networkidle' });
+    await expectRoute(page, appRoutes[3]);
 
     const main = page.getByRole('main');
     const text = await main.innerText();
@@ -349,9 +388,24 @@ test.describe('políticas de privacidade', () => {
     ).toHaveAttribute('href', '/melodia-do-sorriso/termos-de-uso');
   });
 
+  test('Super Worms preserva a política publicada', async ({ page }) => {
+    await page.goto('/super-worms/politica-de-privacidade', { waitUntil: 'networkidle' });
+    await expectRoute(page, privacyRoutes[2]);
+
+    const main = page.getByRole('main');
+    for (const heading of privacyHeadings) {
+      await expect(main.getByRole('heading', { level: 2, name: heading })).toHaveCount(1);
+    }
+    const text = await main.evaluate((el) => el.textContent ?? '');
+    expect(text).toContain('offline nos modos solo e contra bots');
+    expect(text).toContain('rede local (LAN)');
+    expect(text).toContain('Nenhum dado pessoal é coletado.');
+    expect(text).toContain(SITE_EMAIL);
+  });
+
   test('Para de me Ligar! preserva a política publicada', async ({ page }) => {
     await page.goto('/para-de-me-ligar/politica-de-privacidade', { waitUntil: 'networkidle' });
-    await expectRoute(page, privacyRoutes[2]);
+    await expectRoute(page, privacyRoutes[3]);
 
     const main = page.getByRole('main');
     for (const heading of privacyHeadings) {
