@@ -12,6 +12,9 @@ const footerHrefs = [
   '/melodia-do-sorriso',
   '/melodia-do-sorriso/politica-de-privacidade',
   '/melodia-do-sorriso/termos-de-uso',
+  '/super-worms',
+  '/super-worms/politica-de-privacidade',
+  '/super-worms/termos-de-uso',
   '/para-de-me-ligar',
   '/para-de-me-ligar/politica-de-privacidade',
   '/para-de-me-ligar/termos-de-uso',
@@ -54,10 +57,11 @@ describe('AppRoutes', () => {
 
     const main = screen.getByRole('main');
     const cards = Array.from(main.querySelectorAll('a[data-destaque]'));
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(apps.length);
     expect(cards.map((card) => card.getAttribute('href'))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/super-worms',
       '/corre-pudim',
       '/para-de-me-ligar',
     ]);
@@ -65,6 +69,7 @@ describe('AppRoutes', () => {
     expect(within(jogos).getAllByRole('link').map((card) => card.getAttribute('href'))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/super-worms',
       '/corre-pudim',
     ]);
     const utilitarios = within(main).getByRole('region', { name: 'Utilitários' });

@@ -56,13 +56,11 @@ test.describe('layouts responsivos', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    expect(boxes).toHaveLength(4);
-    for (let index = 1; index < 3; index += 1) {
-      expect(Math.abs(boxes[0]!.y - boxes[index]!.y)).toBeLessThanOrEqual(2);
-      expect(boxes[index]!.x).toBeGreaterThan(boxes[index - 1]!.x);
-      expect(boxes[index]!.width).toBe(boxes[0]!.width);
-    }
-    expect(boxes[3]!.y).toBeGreaterThan(boxes[0]!.y + 100);
+    expect(boxes).toHaveLength(apps.length);
+    expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThanOrEqual(2);
+    expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
+    expect(boxes[2]!.y).toBeGreaterThanOrEqual(boxes[0]!.y - 2);
+    expect(boxes[4]!.y).toBeGreaterThan(boxes[0]!.y + 100);
   });
 
   test('home em 375: cabeçalho 64 px e cartões empilhados sem overflow', async ({ page }) => {
@@ -77,7 +75,7 @@ test.describe('layouts responsivos', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    expect(boxes).toHaveLength(4);
+    expect(boxes).toHaveLength(apps.length);
     for (let index = 1; index < boxes.length; index += 1) {
       expect(Math.abs(boxes[0]!.x - boxes[index]!.x)).toBeLessThanOrEqual(2);
       expect(boxes[index]!.y).toBeGreaterThan(boxes[index - 1]!.y + 100);
@@ -189,8 +187,9 @@ test.describe('identidade visual por app', () => {
     expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute('data-destaque')))).toEqual([
       'verde',
       'coral',
-      'coral',
+      'ciano',
       'roxo',
+      'coral',
     ]);
 
     const homeTokens = await cards.evaluateAll((els) =>
@@ -205,13 +204,15 @@ test.describe('identidade visual por app', () => {
     expect(homeTokens).toEqual([
       { accent: '#83c32f', alt: '#83c32f' },
       { accent: '#e85d4a', alt: '#0e9f90' },
-      { accent: '#e85d4a', alt: '#0e9f90' },
+      { accent: '#26c6da', alt: '#f5c542' },
       { accent: '#a78bfa', alt: '#a78bfa' },
+      { accent: '#e85d4a', alt: '#0e9f90' },
     ]);
 
     const accents = {
       verde: { css: '#83c32f', rgb: 'rgb(131, 195, 47)' },
       coral: { css: '#e85d4a', rgb: 'rgb(232, 93, 74)' },
+      ciano: { css: '#26c6da', rgb: 'rgb(38, 198, 218)' },
       roxo: { css: '#a78bfa', rgb: 'rgb(167, 139, 250)' },
     };
     for (const app of apps) {

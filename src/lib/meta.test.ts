@@ -4,18 +4,22 @@ import { META } from './meta';
 
 const mataBarata = apps[0];
 const melodia = apps[1];
-const paraDeMeLigar = apps[2];
-const correPudim = apps[3];
+const superWorms = apps[2];
+const paraDeMeLigar = apps[3];
+const correPudim = apps[4];
 
 const normativeTitles = [
   'Apps — apps.allanbatista.com.br',
   'Mata Barata — Apps',
   'Melodia do Sorriso — Apps',
+  'Super Worms — Apps',
   'Para de me Ligar! — Apps',
   'Política de Privacidade — Mata Barata · Apps',
   'Termos de Uso — Mata Barata · Apps',
   'Política de Privacidade — Melodia do Sorriso · Apps',
   'Termos de Uso — Melodia do Sorriso · Apps',
+  'Política de Privacidade — Super Worms · Apps',
+  'Termos de Uso — Super Worms · Apps',
   'Política de Privacidade — Para de me Ligar! · Apps',
   'Termos de Uso — Para de me Ligar! · Apps',
   'Corre, Pudim! — Apps',
@@ -25,14 +29,17 @@ const normativeTitles = [
 ];
 
 const normativeDescriptions = [
-  'Portal de apps de Allan Batista: Mata Barata, Melodia do Sorriso, Para de me Ligar! e Corre, Pudim!, com hotsites, políticas de privacidade e termos de uso.',
+  'Apps de Allan Batista: Mata Barata, Melodia do Sorriso, Super Worms, Corre, Pudim! e Para de me Ligar!, com hotsites, políticas e termos de uso.',
   'Mata Barata é um jogo arcade em pixel art para crianças de 6 a 12 anos: espante baratas com a raquete, com multi-toque e modo offline no Android.',
   'Melodia do Sorriso é um jogo de escovação para crianças de 2 a 5 anos: dez bichinhos, 10 fases, 19 etapas e 30 alvos, com ajuda adaptativa e offline.',
+  'Super Worms é uma arena subterrânea 2.5D para Android: escave túneis 200x200, colete minérios, evolua e combata com corda ninja e modo em rede.',
   'Para de me Ligar! é um utilitário Android que bloqueia chamadas de números fora da agenda, sem ler contatos e com funcionamento offline.',
   'Política de privacidade do Mata Barata, versão 1.0, dezembro de 2026: o jogo funciona offline e não coleta, não transmite e não compartilha dados pessoais.',
   'Termos de uso do Mata Barata, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
   'Política de privacidade do Melodia do Sorriso, versão 1.0, dezembro de 2026: offline e sem coleta, transmissão ou compartilhamento de dados pessoais.',
   'Termos de uso do Melodia do Sorriso, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
+  'Política de privacidade do Super Worms, versão 1.0, dezembro de 2026: sem coleta de dados pessoais e multiplayer local opcional em LAN.',
+  'Termos de uso do Super Worms, dezembro de 2026: aplicativo gratuito, offline no modo solo, sem anúncios e sem compras, com contato de suporte.',
   'Política de privacidade do Para de me Ligar!, versão 1.0, dezembro de 2026: utilitário offline, sem coleta, transmissão ou compartilhamento de dados.',
   'Termos de uso do Para de me Ligar!, dezembro de 2026: aplicativo gratuito, offline, sem anúncios e sem compras, com contato de suporte.',
   'Corre, Pudim! é um jogo infantil de corrida 3D para Android. Corra com Cacau, Pipoca ou Pingo, salte para pegar estrelas e mantenha Caramelo à distância.',
@@ -45,11 +52,14 @@ const allMeta = [
   META.home,
   META.app(mataBarata),
   META.app(melodia),
+  META.app(superWorms),
   META.app(paraDeMeLigar),
   META.privacidade(mataBarata),
   META.termos(mataBarata),
   META.privacidade(melodia),
   META.termos(melodia),
+  META.privacidade(superWorms),
+  META.termos(superWorms),
   META.privacidade(paraDeMeLigar),
   META.termos(paraDeMeLigar),
   META.app(correPudim),

@@ -35,20 +35,28 @@ function catalogText(app: App): string {
 
 describe('catalog', () => {
   it('lists the catalog apps in fixed order', () => {
-    expect(apps).toHaveLength(4);
+    expect(apps).toHaveLength(5);
     expect(apps.map((app) => app.slug)).toEqual([
       'mata-barata',
       'melodia-do-sorriso',
+      'super-worms',
       'para-de-me-ligar',
       'corre-pudim',
     ]);
     expect(apps.map((app) => app.nome)).toEqual([
       'Mata Barata',
       'Melodia do Sorriso',
+      'Super Worms',
       'Para de me Ligar!',
       'Corre, Pudim!',
     ]);
-    expect(appSlugs).toEqual(['mata-barata', 'melodia-do-sorriso', 'para-de-me-ligar', 'corre-pudim']);
+    expect(appSlugs).toEqual([
+      'mata-barata',
+      'melodia-do-sorriso',
+      'super-worms',
+      'para-de-me-ligar',
+      'corre-pudim',
+    ]);
   });
 
   it('groups the apps into Jogos and Utilitários', () => {
@@ -56,7 +64,7 @@ describe('catalog', () => {
       { id: 'jogos', titulo: 'Jogos' },
       { id: 'utilitarios', titulo: 'Utilitários' },
     ]);
-    expect(apps.map((app) => app.grupo)).toEqual(['jogos', 'jogos', 'utilitarios', 'jogos']);
+    expect(apps.map((app) => app.grupo)).toEqual(['jogos', 'jogos', 'jogos', 'utilitarios', 'jogos']);
   });
 
   it('uses unique kebab-case slugs and resolves them with findApp', () => {
@@ -123,21 +131,24 @@ describe('catalog', () => {
   it('maps distinct destaque tokens present in ACCENTS', () => {
     expect(apps[0].destaque).toBe('verde');
     expect(apps[1].destaque).toBe('coral');
-    expect(apps[2].destaque).toBe('roxo');
-    expect(new Set(apps.map((app) => app.destaque)).size).toBe(3);
+    expect(apps[2].destaque).toBe('ciano');
+    expect(apps[3].destaque).toBe('roxo');
+    expect(new Set(apps.map((app) => app.destaque)).size).toBe(4);
     for (const app of apps) {
       expect(ACCENTS[app.destaque]).toBeDefined();
     }
     expect(ACCENTS.verde.accent).toBe('#83C32F');
     expect(ACCENTS.coral.accent).toBe('#E85D4A');
     expect(ACCENTS.coral.accentAlt).toBe('#0E9F90');
+    expect(ACCENTS.ciano.accent).toBe('#26C6DA');
     expect(ACCENTS.roxo.accent).toBe('#A78BFA');
   });
 
   it('uses the descriptive alt text from ux.md and keeps repositories hidden', () => {
     expect(apps[0].altImagem.startsWith('Ícone do Mata Barata')).toBe(true);
     expect(apps[1].altImagem.startsWith('Ilustração do Melodia do Sorriso')).toBe(true);
-    expect(apps[2].altImagem.startsWith('Ícone do Para de me Ligar!')).toBe(true);
+    expect(apps[2].altImagem.startsWith('Ícone do Super Worms')).toBe(true);
+    expect(apps[3].altImagem.startsWith('Ícone do Para de me Ligar!')).toBe(true);
     for (const app of apps) {
       expect(app.repositorio ?? null).toBeNull();
     }
@@ -159,9 +170,12 @@ describe('catalog', () => {
     expect(apps[1].segmento).toBe('Jogo infantil');
     expect(apps[1].faixaEtaria).toBe('2 a 5 anos');
     expect(apps[1].plataforma).toBe('Android');
-    expect(apps[2].segmento).toBe('Utilitário');
+    expect(apps[2].segmento).toBe('Jogo de ação');
     expect(apps[2].faixaEtaria).toBeUndefined();
     expect(apps[2].plataforma).toBe('Android');
+    expect(apps[3].segmento).toBe('Utilitário');
+    expect(apps[3].faixaEtaria).toBeUndefined();
+    expect(apps[3].plataforma).toBe('Android');
     expect(findApp('corre-pudim')).toMatchObject({
       segmento: 'Jogo infantil',
       plataforma: 'Android',

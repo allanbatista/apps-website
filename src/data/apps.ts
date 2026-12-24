@@ -1,6 +1,11 @@
-export type AppSlug = 'mata-barata' | 'melodia-do-sorriso' | 'para-de-me-ligar' | 'corre-pudim';
+export type AppSlug =
+  | 'mata-barata'
+  | 'melodia-do-sorriso'
+  | 'super-worms'
+  | 'para-de-me-ligar'
+  | 'corre-pudim';
 
-export type DestaqueToken = 'verde' | 'coral' | 'roxo';
+export type DestaqueToken = 'verde' | 'coral' | 'ciano' | 'roxo';
 
 export type GrupoToken = 'jogos' | 'utilitarios';
 
@@ -118,6 +123,51 @@ export const apps: readonly App[] = [
       {
         src: '/apps/melodia-do-sorriso/captura-2.webp',
         alt: 'Card do Melodia do Sorriso sobre escovação, canto, sorriso e modo offline',
+        width: 1280,
+        height: 720,
+      },
+    ],
+  },
+  {
+    slug: 'super-worms',
+    nome: 'Super Worms',
+    grupo: 'jogos',
+    resumo:
+      'Arena subterrânea 2.5D em tempo real: escave túneis, colete minérios, evolua e combata com corda ninja.',
+    segmento: 'Jogo de ação',
+    descricao:
+      'Super Worms é um jogo de ação e artilharia subterrânea 2.5D em orientação horizontal para Android. Você começa isolado apenas com uma pá em um mapa 200x200, escava túneis em corte limpo, coleta minérios e caixas de suprimentos, enfrenta pedras duras com picareta, evolui de Recruta até Veterano e combate bots ou amigos em rede local nos modos Solo, PvP e Equipes, com suporte a Português, Inglês e Espanhol.',
+    recursos: [
+      'Mapa subterrâneo destrutível 200x200 em corte transversal limpo 2.5D',
+      'Progressão do zero: comece apenas com pá e evolua de Recruta a Veterano',
+      'Pedras duras exigem picareta ou explosivos e veios liberam moedas',
+      'Caixas de suprimentos, armas variadas e corda ninja para escalar túneis',
+      'Modos Solo vs Bots, PvP livre, Equipes e multiplayer em rede local',
+      'Interface horizontal para Android em Português, Inglês e Espanhol',
+    ],
+    plataforma: 'Android',
+    pacote: 'br.com.allanbatista.superworms',
+    versao: '1.0.0',
+    icone: '/apps/super-worms.png',
+    altImagem:
+      'Ícone do Super Worms: minhoca estilizada com óculos de lanterna e pá em uma cavidade subterrânea ao lado de uma caixa ciano',
+    destaque: 'ciano',
+    capturas: [
+      {
+        src: '/apps/super-worms/captura-1.webp',
+        alt: 'Início de partida do Super Worms com a minhoca isolada na cavidade circular segurando apenas a pá',
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: '/apps/super-worms/captura-2.webp',
+        alt: 'Túnel escavado no Super Worms revelando uma caixa de suprimentos ciano com holograma',
+        width: 1280,
+        height: 720,
+      },
+      {
+        src: '/apps/super-worms/captura-3.webp',
+        alt: 'Combate avançado no Super Worms com minhoca Veterana, rifle de plasma e inimigo Combatente',
         width: 1280,
         height: 720,
       },

@@ -44,6 +44,14 @@
   --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--surface-1));
 }
 
+[data-destaque="ciano"] {
+  --accent: #26c6da;
+  --accent-hover: #4dd0e1;
+  --accent-alt: #f5c542;
+  --accent-alt-hover: #ffd666;
+  --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--surface-1));
+}
+
 [data-destaque="roxo"] {
   --accent: #a78bfa;
   --accent-hover: #c4b5fd;
