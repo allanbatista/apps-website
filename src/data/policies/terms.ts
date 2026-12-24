@@ -3,7 +3,7 @@ import type { App } from '../apps';
 import { SITE } from '../site';
 import type { PolicyDocument } from './types';
 
-export function createTermsDocument(app: App): PolicyDocument {
+export function createTermsDocument(app: App, contact: string = SITE.emailContato): PolicyDocument {
   const nome = app.nome;
 
   return {
@@ -82,7 +82,7 @@ export function createTermsDocument(app: App): PolicyDocument {
         heading: 'Contato',
         blocks: [
           { type: 'paragraph', text: 'Dúvidas sobre estes termos:' },
-          { type: 'link', label: SITE.emailContato, to: `mailto:${SITE.emailContato}` },
+          { type: 'link', label: contact, to: `mailto:${contact}` },
         ],
       },
     ],

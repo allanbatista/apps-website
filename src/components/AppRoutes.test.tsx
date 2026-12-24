@@ -18,6 +18,9 @@ const footerHrefs = [
   '/para-de-me-ligar',
   '/para-de-me-ligar/politica-de-privacidade',
   '/para-de-me-ligar/termos-de-uso',
+  '/corre-pudim',
+  '/corre-pudim/politica-de-privacidade',
+  '/corre-pudim/termos-de-uso',
   'mailto:allan.souza.batista.1991@gmail.com',
   'https://allanbatista.com.br',
 ];
@@ -40,7 +43,7 @@ afterEach(() => {
 });
 
 describe('AppRoutes', () => {
-  it('renders the home with grouped cards, header brand and the 14 footer anchors', () => {
+  it('renders the home with grouped cards, header brand and the footer anchors', () => {
     renderAt('/');
 
     expect(document.title).toBe('Apps — apps.allanbatista.com.br');
@@ -54,11 +57,12 @@ describe('AppRoutes', () => {
 
     const main = screen.getByRole('main');
     const cards = Array.from(main.querySelectorAll('a[data-destaque]'));
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(apps.length);
     expect(cards.map((card) => card.getAttribute('href'))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
       '/super-worms',
+      '/corre-pudim',
       '/para-de-me-ligar',
     ]);
     const jogos = within(main).getByRole('region', { name: 'Jogos' });
@@ -66,6 +70,7 @@ describe('AppRoutes', () => {
       '/mata-barata',
       '/melodia-do-sorriso',
       '/super-worms',
+      '/corre-pudim',
     ]);
     const utilitarios = within(main).getByRole('region', { name: 'Utilitários' });
     expect(within(utilitarios).getAllByRole('link').map((card) => card.getAttribute('href'))).toEqual([
@@ -77,7 +82,7 @@ describe('AppRoutes', () => {
 
     const footer = screen.getByRole('contentinfo');
     const anchors = within(footer).getAllByRole('link');
-    expect(anchors).toHaveLength(14);
+    expect(anchors).toHaveLength(footerHrefs.length);
     expect(anchors.map((anchor) => anchor.getAttribute('href'))).toEqual(footerHrefs);
     expect(
       within(footer).getByRole('link', { name: 'Política de Privacidade do Mata Barata' }),
@@ -142,9 +147,10 @@ describe('AppRoutes', () => {
       }
       const cross = within(main).getByRole('link', { name: new RegExp(`Termos de Uso do ${nome}`) });
       expect(cross).toHaveAttribute('href', `/${slug}/termos-de-uso`);
-      expect(
-        within(main).getByRole('link', { name: 'allan.souza.batista.1991@gmail.com' }).getAttribute('href'),
-      ).toBe('mailto:allan.souza.batista.1991@gmail.com');
+      const contact = slug === 'corre-pudim'
+        ? 'allan@allanbatista.com.br'
+        : 'allan.souza.batista.1991@gmail.com';
+      expect(within(main).getByRole('link', { name: contact })).toHaveAttribute('href', `mailto:${contact}`);
 
       const breadcrumbCurrent = within(main)
         .getByRole('navigation', { name: 'Trilha de navegação' })

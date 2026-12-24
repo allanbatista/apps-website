@@ -44,7 +44,7 @@ test.describe('capturas e overflow em 1440×900 e 375×812', () => {
 });
 
 test.describe('layouts responsivos', () => {
-  test('home em 1440: cabeçalho 72 px e cartões lado a lado', async ({ page }) => {
+  test('home em 1440: cabeçalho 72 px e três jogos lado a lado', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
     const headerHeight = await page.locator('header > .container-page').evaluate((el) => el.getBoundingClientRect().height);
@@ -56,13 +56,11 @@ test.describe('layouts responsivos', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    expect(boxes).toHaveLength(4);
+    expect(boxes).toHaveLength(apps.length);
     expect(Math.abs(boxes[0]!.y - boxes[1]!.y)).toBeLessThanOrEqual(2);
     expect(boxes[1]!.x).toBeGreaterThan(boxes[0]!.x);
-    expect(boxes[0]!.width).toBeGreaterThan(400);
-    expect(boxes[1]!.width).toBeGreaterThan(400);
-    expect(boxes[2]!.y).toBeGreaterThan(boxes[0]!.y + 100);
-    expect(boxes[3]!.y).toBeGreaterThan(boxes[2]!.y + 100);
+    expect(boxes[2]!.y).toBeGreaterThanOrEqual(boxes[0]!.y - 2);
+    expect(boxes[4]!.y).toBeGreaterThan(boxes[0]!.y + 100);
   });
 
   test('home em 375: cabeçalho 64 px e cartões empilhados sem overflow', async ({ page }) => {
@@ -77,11 +75,11 @@ test.describe('layouts responsivos', () => {
         return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.round(rect.width) };
       }),
     );
-    expect(boxes).toHaveLength(4);
-    expect(Math.abs(boxes[0]!.x - boxes[1]!.x)).toBeLessThanOrEqual(2);
-    expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.y + 100);
-    expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y + 100);
-    expect(boxes[3]!.y).toBeGreaterThan(boxes[2]!.y + 100);
+    expect(boxes).toHaveLength(apps.length);
+    for (let index = 1; index < boxes.length; index += 1) {
+      expect(Math.abs(boxes[0]!.x - boxes[index]!.x)).toBeLessThanOrEqual(2);
+      expect(boxes[index]!.y).toBeGreaterThan(boxes[index - 1]!.y + 100);
+    }
     expect(boxes[0]!.width).toBeLessThanOrEqual(375);
   });
 
@@ -136,7 +134,7 @@ test.describe('layouts responsivos', () => {
 });
 
 test.describe('overflow em 360×640', () => {
-  test('nenhuma das 11 páginas tem rolagem horizontal e gera relatório', async ({ page }) => {
+  test('nenhuma das páginas tem rolagem horizontal e gera relatório', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
     const results: Array<{
       name: string;
@@ -191,6 +189,7 @@ test.describe('identidade visual por app', () => {
       'coral',
       'ciano',
       'roxo',
+      'coral',
     ]);
 
     const homeTokens = await cards.evaluateAll((els) =>
@@ -207,25 +206,23 @@ test.describe('identidade visual por app', () => {
       { accent: '#e85d4a', alt: '#0e9f90' },
       { accent: '#26c6da', alt: '#f5c542' },
       { accent: '#a78bfa', alt: '#a78bfa' },
+      { accent: '#e85d4a', alt: '#0e9f90' },
     ]);
 
-    for (const index of [0, 1, 2, 3]) {
-      const app = apps[index]!;
+    const accents = {
+      verde: { css: '#83c32f', rgb: 'rgb(131, 195, 47)' },
+      coral: { css: '#e85d4a', rgb: 'rgb(232, 93, 74)' },
+      ciano: { css: '#26c6da', rgb: 'rgb(38, 198, 218)' },
+      roxo: { css: '#a78bfa', rgb: 'rgb(167, 139, 250)' },
+    };
+    for (const app of apps) {
       await page.goto(`/${app.slug}`, { waitUntil: 'networkidle' });
       const container = page.locator(`main [data-destaque="${app.destaque}"]`).first();
       const accent = await container.evaluate((el) => getComputedStyle(el).getPropertyValue('--accent').trim());
-      expect(accent).toBe(homeTokens[index]!.accent);
+      expect(accent).toBe(accents[app.destaque].css);
       const badge = page.getByRole('main').locator('[data-slot="badge"]').first();
       const badgeColor = await badge.evaluate((el) => getComputedStyle(el).color);
-      const expectedRgb =
-        index === 0
-          ? 'rgb(131, 195, 47)'
-          : index === 1
-            ? 'rgb(232, 93, 74)'
-            : index === 2
-              ? 'rgb(38, 198, 218)'
-              : 'rgb(167, 139, 250)';
-      expect(badgeColor).toBe(expectedRgb);
+      expect(badgeColor).toBe(accents[app.destaque].rgb);
     }
   });
 });

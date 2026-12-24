@@ -2,7 +2,8 @@ export type AppSlug =
   | 'mata-barata'
   | 'melodia-do-sorriso'
   | 'super-worms'
-  | 'para-de-me-ligar';
+  | 'para-de-me-ligar'
+  | 'corre-pudim';
 
 export type DestaqueToken = 'verde' | 'coral' | 'ciano' | 'roxo';
 
@@ -37,10 +38,12 @@ export interface App {
   plataforma: string;
   pacote: string;
   versao: string;
+  inDevelopment?: boolean;
   icone: string;
   altImagem: string;
   destaque: DestaqueToken;
   capturas: Captura[];
+  screenshotContext?: string;
   repositorio?: string | null;
 }
 
@@ -207,5 +210,57 @@ export const apps: readonly App[] = [
         height: 1600,
       },
     ],
+  },
+  {
+    slug: 'corre-pudim',
+    nome: 'Corre, Pudim!',
+    grupo: 'jogos',
+    resumo: 'Corra com Cacau, Pipoca ou Pingo pelo parque e salte para pegar estrelas enquanto Caramelo corre atrás de você.',
+    segmento: 'Jogo infantil',
+    descricao:
+      'Toque em Jogar para começar uma corrida 3D pelas curvas de um parque sem fim. Encoste o dedo sobre o personagem para começar o gesto e deslize para guiá-lo. Seu personagem acelera aos poucos. Caramelo, um pudim de sobremesa com braços, mantém o passo. Ao perder estrelas, seu personagem desacelera e recua. Se Caramelo alcançar você, dá um abraço.',
+    recursos: [
+      'Estrelas mais espaçadas pelo parque, algumas só ao alcance de um salto',
+      'Rampas, troncos e fardos de feno pelo caminho',
+      'Cacau, a capivara, atrai estrelas próximas',
+      'Pipoca, a coelha, pode dar um segundo salto no ar',
+      'Pingo, o pintinho, plana enquanto você mantém o toque durante o salto',
+      'Música e efeitos sonoros',
+      'Funciona offline, sem cadastro',
+    ],
+    plataforma: 'Android',
+    pacote: 'br.com.allanbatista.correpudim',
+    versao: '0.3.1',
+    inDevelopment: true,
+    icone: '/apps/corre-pudim.png',
+    altImagem: 'Cacau, a capivara caramelo de lenço coral, sorrindo sobre fundo amarelo',
+    destaque: 'coral',
+    capturas: [
+      {
+        src: '/apps/corre-pudim/captura-inicio.webp',
+        alt: 'Tela inicial com Cacau, Pipoca e Pingo. Cacau está selecionada e exibe a habilidade de atrair estrelas.',
+        width: 432,
+        height: 960,
+      },
+      {
+        src: '/apps/corre-pudim/captura-corrida.webp',
+        alt: 'Caramelo corre atrás de Cacau. À frente estão uma poça, um tronco, uma rampa e um fardo de feno. Uma mão indica onde tocar para mover Cacau ou saltar.',
+        width: 432,
+        height: 960,
+      },
+      {
+        src: '/apps/corre-pudim/captura-rampa.webp',
+        alt: 'Cacau salta de uma rampa de madeira em direção a uma estrela no ar.',
+        width: 432,
+        height: 960,
+      },
+      {
+        src: '/apps/corre-pudim/captura-resultado.webp',
+        alt: 'Caramelo e Cacau aparecem juntos na tela de resultado, com a pontuação e os botões De novo e Início.',
+        width: 432,
+        height: 960,
+      },
+    ],
+    screenshotContext: 'Capturas da versão 0.3.1 em execução no Godot para desktop.',
   },
 ];

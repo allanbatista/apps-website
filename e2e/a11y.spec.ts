@@ -86,26 +86,26 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
       });
       expect(duplicateIds).toEqual([]);
 
-      const images = page.locator('main img');
-      const imageCount = await images.count();
+      const main = page.getByRole('main');
+      const images = main.getByRole('img');
       if (route.path === '/') {
-        expect(imageCount).toBe(apps.length);
-        for (let index = 0; index < apps.length; index += 1) {
-          await expect(images.nth(index)).toHaveAttribute('alt', apps[index]!.altImagem);
+        await expect(images).toHaveCount(apps.length);
+        for (const app of apps) {
+          const card = main.locator(`a[href="/${app.slug}"]`);
+          await expect(card.getByRole('img')).toHaveAttribute('alt', app.altImagem);
         }
-      } else if (route.app && (route.path === `/${route.app.slug}` || route.path.endsWith('/politica-de-privacidade') || route.path.endsWith('/termos-de-uso'))) {
-        if (route.path === `/${route.app!.slug}`) {
-          expect(imageCount).toBe(1 + route.app!.capturas.length);
-          await expect(images.first()).toHaveAttribute('alt', route.app!.altImagem);
-          for (let index = 0; index < route.app!.capturas.length; index += 1) {
-            await expect(images.nth(index + 1)).toHaveAttribute(
-              'alt',
-              route.app!.capturas[index]!.alt,
-            );
-          }
-        } else {
-          expect(imageCount).toBe(0);
+      } else if (route.app && route.path === `/${route.app.slug}`) {
+        const app = route.app;
+        const expectedAltText = [
+          app.altImagem,
+          ...app.capturas.map(({ alt }) => alt),
+        ];
+        await expect(images).toHaveCount(expectedAltText.length);
+        for (const alt of expectedAltText) {
+          await expect(main.getByRole('img', { name: alt, exact: true })).toHaveCount(1);
         }
+      } else {
+        await expect(images).toHaveCount(0);
       }
 
       await expect(page.locator('img:not([alt])')).toHaveCount(0);
@@ -131,9 +131,8 @@ test.describe('estrutura semântica e acessibilidade não sensorial', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const cards = page.locator('main a[data-destaque]');
     await expect(cards).toHaveCount(apps.length);
-    for (let index = 0; index < apps.length; index += 1) {
-      const app = apps[index]!;
-      const card = cards.nth(index);
+    for (const app of apps) {
+      const card = page.getByRole('main').locator(`a[href="/${app.slug}"]`);
       const labelledBy = (await card.getAttribute('aria-labelledby')) ?? '';
       const ids = labelledBy.split(/\s+/).filter(Boolean);
       expect(ids.length).toBe(4);

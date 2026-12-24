@@ -31,6 +31,8 @@ export function AppPage() {
     return <NotFoundPage />;
   }
 
+  const status = app.inDevelopment ? 'Em desenvolvimento' : 'Em fase de teste na Google Play';
+
   return (
     <div data-destaque={app.destaque} className="border-t-2 border-t-[var(--accent)]">
       <div className="container-page py-8 lg:py-12">
@@ -72,15 +74,17 @@ export function AppPage() {
               {app.descricao}
             </p>
             <p className="mt-4 text-sm text-text-low lg:text-[15px]">
-              Versão {app.versao} · Em fase de teste na Google Play
+              Versão {app.versao} · {status}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild className="w-full sm:w-auto">
-                <a href={playTestUrl(app)} target="_blank" rel="noopener noreferrer">
-                  Participar do teste
-                  <ExternalLink aria-hidden="true" className="size-4" />
-                </a>
-              </Button>
+              {app.inDevelopment ? null : (
+                <Button asChild className="w-full sm:w-auto">
+                  <a href={playTestUrl(app)} target="_blank" rel="noopener noreferrer">
+                    Participar do teste
+                    <ExternalLink aria-hidden="true" className="size-4" />
+                  </a>
+                </Button>
+              )}
               <Button asChild variant="outline" className="w-full sm:w-auto">
                 <Link to={privacyPath(app.slug)}>Ler a Política de Privacidade</Link>
               </Button>
@@ -88,9 +92,11 @@ export function AppPage() {
                 <Link to={termsPath(app.slug)}>Ler os Termos de Uso</Link>
               </Button>
             </div>
-            <p className="mt-3 text-sm text-text-low">
-              O teste é distribuído pela Google Play para contas da lista de testadores.
-            </p>
+            {app.inDevelopment ? null : (
+              <p className="mt-3 text-sm text-text-low">
+                O teste é distribuído pela Google Play para contas da lista de testadores.
+              </p>
+            )}
             {app.repositorio ? (
               <p className="mt-4">
                 <a
@@ -105,11 +111,14 @@ export function AppPage() {
           </div>
         </section>
 
-        <Separator className="mt-12 lg:mt-16" />
-
-        <section aria-labelledby="capturas" className="mt-12 lg:mt-16">
-          <ScreenshotGallery app={app} />
-        </section>
+        {app.capturas.length > 0 ? (
+          <>
+            <Separator className="mt-12 lg:mt-16" />
+            <section aria-labelledby="capturas" className="mt-12 lg:mt-16">
+              <ScreenshotGallery app={app} />
+            </section>
+          </>
+        ) : null}
 
         <Separator className="mt-12 lg:mt-16" />
 
