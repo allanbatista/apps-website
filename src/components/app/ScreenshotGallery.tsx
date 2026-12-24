@@ -52,9 +52,12 @@ export function ScreenshotGallery({ app }: ScreenshotGalleryProps) {
           >
             Capturas de tela
           </h2>
+          {app.screenshotContext ? (
+            <p className="mt-2 text-sm text-text-low lg:text-[15px]">{app.screenshotContext}</p>
+          ) : null}
           {multiple ? (
             <p className="mt-2 text-sm text-text-low lg:text-[15px]">
-              Arraste ou use as setas para navegar.
+              Deslize com o dedo ou use as setas.
             </p>
           ) : null}
         </div>

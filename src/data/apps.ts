@@ -39,6 +39,7 @@ export interface App {
   altImagem: string;
   destaque: DestaqueToken;
   capturas: Captura[];
+  screenshotContext?: string;
   repositorio?: string | null;
 }
 
@@ -182,7 +183,33 @@ export const apps: readonly App[] = [
     icone: '/apps/corre-pudim.png',
     altImagem: 'Pudim, a capivara caramelo de lenço coral, sorrindo sobre fundo amarelo',
     destaque: 'coral',
-    capturas: [],
+    capturas: [
+      {
+        src: '/apps/corre-pudim/captura-inicio.webp',
+        alt: 'Tela inicial do jogo com Pudim, Pipoca e Pingo, Pudim selecionado e botão Jogar',
+        width: 720,
+        height: 1280,
+      },
+      {
+        src: '/apps/corre-pudim/captura-corrida.webp',
+        alt: 'Pipoca corre em direção a uma poça, com três bolhas de proteção e uma mão indicando o gesto de pular',
+        width: 720,
+        height: 1280,
+      },
+      {
+        src: '/apps/corre-pudim/captura-pausa.webp',
+        alt: 'Corrida pausada com Pipoca acima do painel e botões Continuar e Início',
+        width: 720,
+        height: 1280,
+      },
+      {
+        src: '/apps/corre-pudim/captura-resultado.webp',
+        alt: 'Pipoca abraça a bolha rosa na tela de resultado, com oito estrelas e botões De novo e Início',
+        width: 720,
+        height: 1280,
+      },
+    ],
+    screenshotContext: 'Capturas da versão 0.1.0 em execução no Godot para desktop.',
     concept: {
       cover: {
         src: '/apps/corre-pudim/conceito.webp',
