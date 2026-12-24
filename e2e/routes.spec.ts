@@ -121,7 +121,7 @@ test.describe('navegação por clique', () => {
     await expectRoute(page, homeRoute);
     expect(new URL(page.url()).pathname).toBe('/');
 
-    await page.locator('main a[data-destaque="coral"]').click();
+    await page.getByRole('main').getByRole('link', { name: /^Melodia do Sorriso/ }).click();
     await expectRoute(page, melodia);
     await page.getByRole('main').getByRole('link', { name: /Voltar para todos os apps/ }).click();
     await expectRoute(page, homeRoute);
@@ -212,11 +212,11 @@ test.describe('navegação por teclado', () => {
 });
 
 test.describe('rodapé', () => {
-  test('tem exatamente as 11 âncoras com rótulos e atributos esperados', async ({ page }) => {
+  test('tem as âncoras com rótulos e atributos esperados', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const footer = page.getByRole('contentinfo');
     const anchors = footer.getByRole('link');
-    await expect(anchors).toHaveCount(11);
+    await expect(anchors).toHaveCount(FOOTER_HREFS.length);
     const hrefs = await anchors.evaluateAll((els) => els.map((el) => el.getAttribute('href')));
     expect(hrefs).toEqual(FOOTER_HREFS);
 
@@ -249,7 +249,7 @@ test.describe('rodapé', () => {
     await expect(personalLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     const appsNav = footer.getByRole('navigation', { name: 'Apps e políticas' });
-    await expect(appsNav.getByRole('link')).toHaveCount(9);
+    await expect(appsNav.getByRole('link')).toHaveCount(12);
     await expect(footer.getByRole('link', { name: 'Para de me Ligar!', exact: true })).toHaveAttribute(
       'href',
       '/para-de-me-ligar',

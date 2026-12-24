@@ -21,6 +21,9 @@ export const FOOTER_HREFS = [
   '/para-de-me-ligar',
   '/para-de-me-ligar/politica-de-privacidade',
   '/para-de-me-ligar/termos-de-uso',
+  '/corre-pudim',
+  '/corre-pudim/politica-de-privacidade',
+  '/corre-pudim/termos-de-uso',
   `mailto:${SITE_EMAIL}`,
   PERSONAL_URL,
 ];

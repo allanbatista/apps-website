@@ -40,10 +40,6 @@ export function ScreenshotGallery({ app }: ScreenshotGalleryProps) {
     });
   };
 
-  if (app.capturas.length === 0) {
-    return null;
-  }
-
   const multiple = app.capturas.length > 1;
 
   return (

@@ -123,12 +123,15 @@ describe('project configuration', () => {
       '/para-de-me-ligar',
       '/para-de-me-ligar/politica-de-privacidade',
       '/para-de-me-ligar/termos-de-uso',
+      '/corre-pudim',
+      '/corre-pudim/politica-de-privacidade',
+      '/corre-pudim/termos-de-uso',
     ]) {
       expect(sitemap).toContain(`<loc>https://apps.allanbatista.com.br${path}</loc>`);
     }
 
     expect(pngSize('public/og/home.png')).toEqual({ width: 1200, height: 630 });
-    for (const slug of ['mata-barata', 'melodia-do-sorriso', 'para-de-me-ligar']) {
+    for (const slug of ['mata-barata', 'melodia-do-sorriso', 'para-de-me-ligar', 'corre-pudim']) {
       expect(pngSize(`public/og/${slug}.png`)).toEqual({ width: 1200, height: 630 });
     }
 

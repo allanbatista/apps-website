@@ -54,7 +54,7 @@ test.describe('home', () => {
     const utilitarios = page.getByRole('region', { name: 'Utilitários' });
     expect(
       await jogos.locator('li a[data-destaque]').evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
-    ).toEqual(['/mata-barata', '/melodia-do-sorriso']);
+    ).toEqual(['/mata-barata', '/melodia-do-sorriso', '/corre-pudim']);
     expect(
       await utilitarios
         .locator('li a[data-destaque]')
@@ -62,16 +62,17 @@ test.describe('home', () => {
     ).toEqual(['/para-de-me-ligar']);
 
     const cards = page.locator('main a[data-destaque]');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
     expect(await cards.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual([
       '/mata-barata',
       '/melodia-do-sorriso',
+      '/corre-pudim',
       '/para-de-me-ligar',
     ]);
 
     for (let index = 0; index < apps.length; index += 1) {
       const app = apps[index]!;
-      const card = cards.nth(index);
+      const card = cards.filter({ has: page.getByRole('heading', { level: 3, name: app.nome }) });
       await expect(card).toHaveAttribute('href', `/${app.slug}`);
       await expect(card).toHaveAttribute('data-destaque', app.destaque);
       await expect(card.getByRole('heading', { level: 3 })).toHaveText(app.nome);
@@ -88,7 +89,7 @@ test.describe('home', () => {
         app.segmento,
         app.plataforma,
         app.faixaEtaria,
-        'Em teste',
+        app.inDevelopment ? 'Em desenvolvimento' : 'Em teste',
       ].filter((value): value is string => Boolean(value));
       expect(await badges.allTextContents()).toEqual(expectedBadges);
 
@@ -404,7 +405,8 @@ test.describe('termos de uso', () => {
       expect(text.toLowerCase()).toContain('funciona offline');
       expect(text).toContain('Não há anúncios nem compras');
       expect(text).toContain('dezembro de 2026');
-      expect(text).toContain(SITE_EMAIL);
+      const contact = route.app!.slug === 'corre-pudim' ? 'allan@allanbatista.com.br' : SITE_EMAIL;
+      expect(text).toContain(contact);
       expect(text).not.toContain('Versão');
       expect(text).not.toMatch(/foro|legisla|coleta de dados/i);
       for (const otherApp of apps.filter((app) => app.slug !== route.app!.slug)) {
@@ -417,9 +419,9 @@ test.describe('termos de uso', () => {
       await expect(
         main.getByRole('link', { name: new RegExp(`Política de Privacidade do ${route.app!.nome}`) }).first(),
       ).toHaveAttribute('href', privacyHref);
-      await expect(main.getByRole('link', { name: SITE_EMAIL })).toHaveAttribute(
+      await expect(main.getByRole('link', { name: contact })).toHaveAttribute(
         'href',
-        `mailto:${SITE_EMAIL}`,
+        `mailto:${contact}`,
       );
     });
   }
@@ -450,8 +452,8 @@ test.describe('invariantes entre todas as páginas de conteúdo', () => {
       const playLinks = await page
         .locator('a[href*="play.google.com"]')
         .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-      const isAppPage = Boolean(route.app && route.path === `/${route.app.slug}`);
-      if (isAppPage) {
+      const hasTestLink = Boolean(route.app && !route.app.inDevelopment && route.path === `/${route.app.slug}`);
+      if (hasTestLink) {
         expect(playLinks).toEqual([`https://play.google.com/apps/testing/${route.app!.pacote}`]);
       } else {
         expect(playLinks).toEqual([]);
@@ -461,7 +463,7 @@ test.describe('invariantes entre todas as páginas de conteúdo', () => {
       const externalHrefs = await page
         .locator('a[href^="http"]')
         .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-      const expectedExternal = isAppPage
+      const expectedExternal = hasTestLink
         ? [`https://play.google.com/apps/testing/${route.app!.pacote}`, PERSONAL_URL]
         : [PERSONAL_URL];
       expect(externalHrefs).toEqual(expectedExternal);

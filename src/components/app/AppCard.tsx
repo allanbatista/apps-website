@@ -47,7 +47,7 @@ export function AppCard({ app, wide = false }: AppCardProps) {
           <Badge>{app.segmento}</Badge>
           <Badge variant="secondary">{app.plataforma}</Badge>
           {app.faixaEtaria ? <Badge variant="secondary">{app.faixaEtaria}</Badge> : null}
-          <Badge variant="outline">Em teste</Badge>
+          <Badge variant="outline">{app.inDevelopment ? 'Em desenvolvimento' : 'Em teste'}</Badge>
         </div>{' '}
         <p
           id={summaryId}

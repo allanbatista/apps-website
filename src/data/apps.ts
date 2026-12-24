@@ -1,4 +1,4 @@
-export type AppSlug = 'mata-barata' | 'melodia-do-sorriso' | 'para-de-me-ligar';
+export type AppSlug = 'mata-barata' | 'melodia-do-sorriso' | 'para-de-me-ligar' | 'corre-pudim';
 
 export type DestaqueToken = 'verde' | 'coral' | 'roxo';
 
@@ -33,6 +33,8 @@ export interface App {
   plataforma: string;
   pacote: string;
   versao: string;
+  inDevelopment?: boolean;
+  concept?: { cover: Captura; screens: Captura };
   icone: string;
   altImagem: string;
   destaque: DestaqueToken;
@@ -158,5 +160,42 @@ export const apps: readonly App[] = [
         height: 1600,
       },
     ],
+  },
+  {
+    slug: 'corre-pudim',
+    nome: 'Corre, Pudim!',
+    grupo: 'jogos',
+    resumo: 'Corra pelo parque, junte estrelas e ganhe um abraço de uma bolha gigante!',
+    segmento: 'Jogo infantil',
+    descricao:
+      'Escolha Pudim, Pipoca ou Pingo para uma corrida de pega-pega. Deslize o dedo para guiar seu amigo, pule poças e contorne vasos. Quando as três bolhinhas de proteção estouram, a bolha rosa alcança você para dar um abraço.',
+    recursos: [
+      'Três amigos para escolher, todos com os mesmos controles',
+      'Corrida com um dedo, com estrelas para coletar pelo caminho',
+      'Três bolhinhas de proteção em cada corrida',
+      'Funciona offline, sem cadastro',
+    ],
+    plataforma: 'Android',
+    pacote: 'br.com.allanbatista.correpudim',
+    versao: '0.1.0',
+    inDevelopment: true,
+    icone: '/apps/corre-pudim.png',
+    altImagem: 'Pudim, a capivara caramelo de lenço coral, sorrindo sobre fundo amarelo',
+    destaque: 'coral',
+    capturas: [],
+    concept: {
+      cover: {
+        src: '/apps/corre-pudim/conceito.webp',
+        alt: 'Pipoca, Pudim e Pingo correm da bolha rosa ao lado da trilha de estrelas do parque',
+        width: 1536,
+        height: 1024,
+      },
+      screens: {
+        src: '/apps/corre-pudim/telas-conceituais.webp',
+        alt: 'Conceito de quatro telas do jogo: escolha do personagem, corrida, pausa e resultado com o total de estrelas',
+        width: 1774,
+        height: 887,
+      },
+    },
   },
 ];

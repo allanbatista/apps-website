@@ -34,19 +34,21 @@ function catalogText(app: App): string {
 }
 
 describe('catalog', () => {
-  it('lists exactly the three verified apps in fixed order', () => {
-    expect(apps).toHaveLength(3);
+  it('lists the catalog apps in fixed order', () => {
+    expect(apps).toHaveLength(4);
     expect(apps.map((app) => app.slug)).toEqual([
       'mata-barata',
       'melodia-do-sorriso',
       'para-de-me-ligar',
+      'corre-pudim',
     ]);
     expect(apps.map((app) => app.nome)).toEqual([
       'Mata Barata',
       'Melodia do Sorriso',
       'Para de me Ligar!',
+      'Corre, Pudim!',
     ]);
-    expect(appSlugs).toEqual(['mata-barata', 'melodia-do-sorriso', 'para-de-me-ligar']);
+    expect(appSlugs).toEqual(['mata-barata', 'melodia-do-sorriso', 'para-de-me-ligar', 'corre-pudim']);
   });
 
   it('groups the apps into Jogos and Utilitários', () => {
@@ -54,7 +56,7 @@ describe('catalog', () => {
       { id: 'jogos', titulo: 'Jogos' },
       { id: 'utilitarios', titulo: 'Utilitários' },
     ]);
-    expect(apps.map((app) => app.grupo)).toEqual(['jogos', 'jogos', 'utilitarios']);
+    expect(apps.map((app) => app.grupo)).toEqual(['jogos', 'jogos', 'utilitarios', 'jogos']);
   });
 
   it('uses unique kebab-case slugs and resolves them with findApp', () => {
@@ -160,5 +162,12 @@ describe('catalog', () => {
     expect(apps[2].segmento).toBe('Utilitário');
     expect(apps[2].faixaEtaria).toBeUndefined();
     expect(apps[2].plataforma).toBe('Android');
+    expect(findApp('corre-pudim')).toMatchObject({
+      segmento: 'Jogo infantil',
+      plataforma: 'Android',
+      pacote: 'br.com.allanbatista.correpudim',
+      inDevelopment: true,
+    });
+    expect(findApp('corre-pudim')?.faixaEtaria).toBeUndefined();
   });
 });
