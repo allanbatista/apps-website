@@ -188,8 +188,8 @@ test.describe('identidade visual por app', () => {
       'verde',
       'coral',
       'ciano',
-      'roxo',
       'coral',
+      'roxo',
     ]);
 
     const homeTokens = await cards.evaluateAll((els) =>
@@ -205,8 +205,8 @@ test.describe('identidade visual por app', () => {
       { accent: '#83c32f', alt: '#83c32f' },
       { accent: '#e85d4a', alt: '#0e9f90' },
       { accent: '#26c6da', alt: '#f5c542' },
-      { accent: '#a78bfa', alt: '#a78bfa' },
       { accent: '#e85d4a', alt: '#0e9f90' },
+      { accent: '#a78bfa', alt: '#a78bfa' },
     ]);
 
     const accents = {
