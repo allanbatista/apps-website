@@ -13,7 +13,7 @@ export interface RouteMeta {
 
 const appDescriptions: Record<AppSlug, string> = {
   'corre-pudim':
-    'Corre, Pudim! é um jogo infantil de corrida 3D para Android. Colete estrelas em um parque sem fim e corra de Caramelo, um pudim que quer dar um abraço.',
+    'Corre, Pudim! é um jogo infantil de corrida 3D para Android. Corra com Cacau, Pipoca ou Pingo, salte para pegar estrelas e mantenha Caramelo à distância.',
   'mata-barata':
     'Mata Barata é um jogo arcade em pixel art para crianças de 6 a 12 anos: espante baratas com a raquete, com multi-toque e modo offline no Android.',
   'melodia-do-sorriso':

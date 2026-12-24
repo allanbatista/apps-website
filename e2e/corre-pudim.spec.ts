@@ -7,26 +7,28 @@ test('Corre, Pudim! leva do catálogo às políticas sem link de teste', async (
   const games = main.getByRole('region', { name: 'Jogos' });
   const card = games.getByRole('link', { name: /^Corre, Pudim!/ });
   await expect(card).toContainText('Em desenvolvimento');
-  await expect(card).toContainText('Caramelo');
+  await expect(card).toContainText(/Cacau.*Caramelo/);
   await expect(card).not.toContainText(/bolha|proteção/i);
   await expect(card).not.toContainText(/\d+ a \d+ anos/);
   await card.click();
 
   await expect(page).toHaveURL(/\/corre-pudim$/);
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Corre, Pudim!');
-  await expect(main.getByText('Versão 0.2.0 · Em desenvolvimento')).toBeVisible();
+  await expect(main.getByText('Versão 0.3.0 · Em desenvolvimento')).toBeVisible();
   await expect(main.locator('a[href*="play.google.com"]')).toHaveCount(0);
   await expect(main).toContainText(/Jogar.*corrida 3D.*parque sem fim.*Encoste o dedo sobre o personagem/);
-  await expect(main).toContainText(/estrela coletada afasta Caramelo.*uma estrela passa, ele se aproxima/);
-  await expect(main).toContainText(/poça ou em um vaso.*perde até duas estrelas.*abraço/);
-  await expect(main.getByText(/capivara, atrai estrelas/)).toBeVisible();
+  await expect(main).toContainText(/personagem acelera aos poucos.*Caramelo.*mantém o passo/);
+  await expect(main).toContainText(/perder estrelas.*desacelera e recua.*abraço/);
+  await expect(main.getByText(/Estrelas mais espaçadas.*salto/)).toBeVisible();
+  await expect(main.getByText(/Rampas, troncos e fardos de feno/)).toBeVisible();
+  await expect(main.getByText(/Cacau, a capivara, atrai estrelas/)).toBeVisible();
   await expect(main.getByText(/coelha, pode dar um segundo salto/)).toBeVisible();
   await expect(main.getByText(/pintinho, plana enquanto/)).toBeVisible();
   await expect(main.getByText('Música e efeitos sonoros')).toBeVisible();
   await expect(main).not.toContainText(/bolha|três proteções/i);
   await expect(main.getByRole('region', { name: 'Conceito das telas' })).toHaveCount(0);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /corrida 3D.*Caramelo/);
-  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Pudim, a capivara/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /corrida 3D.*Cacau.*Caramelo/);
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Cacau, a capivara/);
 
   await main.getByRole('link', { name: 'Ler a Política de Privacidade' }).click();
   await expect(page).toHaveURL(/\/corre-pudim\/politica-de-privacidade$/);
@@ -53,7 +55,7 @@ test('Corre, Pudim! exibe as quatro capturas do jogo e permite navegar no celula
 
   const main = page.getByRole('main');
   const gallery = main.getByRole('region', { name: 'Capturas de tela' });
-  await expect(gallery.getByText('Capturas da versão 0.2.0 em execução no Godot para desktop.')).toBeVisible();
+  await expect(gallery.getByText('Capturas da versão 0.3.0 em execução no Godot para desktop.')).toBeVisible();
   const instructions = gallery.getByText('Deslize com o dedo ou use as setas.');
   const previous = gallery.getByRole('button', { name: 'Captura anterior' });
   const next = gallery.getByRole('button', { name: 'Próxima captura' });
@@ -66,7 +68,7 @@ test('Corre, Pudim! exibe as quatro capturas do jogo e permite navegar no celula
   expect(await images.evaluateAll((items) => items.map((item) => item.getAttribute('src')))).toEqual([
     '/apps/corre-pudim/captura-inicio.webp',
     '/apps/corre-pudim/captura-corrida.webp',
-    '/apps/corre-pudim/captura-salto-duplo.webp',
+    '/apps/corre-pudim/captura-rampa.webp',
     '/apps/corre-pudim/captura-resultado.webp',
   ]);
   await expect.poll(() => images.evaluateAll((items: HTMLImageElement[]) =>
@@ -89,8 +91,9 @@ test('Corre, Pudim! exibe as quatro capturas do jogo e permite navegar no celula
   await expect(previous).toHaveCount(0);
   await expect(next).toHaveCount(0);
 
-  await expect(images.first()).toHaveAccessibleName(/Pipoca está selecionada/);
-  await expect(images.nth(1)).toHaveAccessibleName(/tocar para mover Pipoca para os lados ou saltar/);
-  await expect(images.last()).toHaveAccessibleName(/Caramelo e Pipoca.*resultado/);
+  await expect(images.first()).toHaveAccessibleName(/Cacau está selecionada.*atrair estrelas/);
+  await expect(images.nth(1)).toHaveAccessibleName(/tronco, uma rampa e um fardo de feno/);
+  await expect(images.nth(2)).toHaveAccessibleName(/Cacau salta de uma rampa.*estrela no ar/);
+  await expect(images.last()).toHaveAccessibleName(/Caramelo e Cacau.*resultado/);
   await expect(main.getByRole('region', { name: 'Conceito das telas' })).toHaveCount(0);
 });
